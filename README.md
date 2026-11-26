@@ -15,11 +15,3 @@ Enter a patient's NRIC and the app looks up their details in a Google Sheet (nam
 ## Tech
 
 HTML, vanilla JavaScript, Tailwind CSS (CDN), Lucide icons. No build step. Open `nursingformhpd_web_application.html` in a browser.
-
-## Adding a form
-
-Add the form to `FORMS`. For a table-style chart, also add its layout to `ROW_FORMS`.
-
-## Data privacy
-
-Patient data comes from your own Google Sheet and is cached only in the browser. Do not commit real patient records or private sheet links to a public repository.
