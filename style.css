@@ -1,0 +1,341 @@
+/* NursingFormHPD - all page styles (Tailwind CDN supplies the utility classes) */
+
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Roboto+Mono:wght@400;500;600;700&display=swap');
+
+:root {
+  --brand: #0f766e;
+  /* purple option: #7c3aed */
+  --brand-2: #14b8a6;
+  /* purple option: #a855f7 */
+  --brand-glow: rgba(15, 118, 110, .28);
+}
+
+/* ---------- Page ---------- */
+
+body {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  background-color: #f8fafc;
+  background-image:
+    linear-gradient(rgba(15, 118, 110, .05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(15, 118, 110, .05) 1px, transparent 1px),
+    linear-gradient(180deg, #ecfdf5 0%, #f8fafc 45%);
+  background-size: 32px 32px, 32px 32px, 100% 100%;
+}
+
+.font-mono {
+  font-family: 'Roboto Mono', monospace;
+}
+
+/* ---------- Layout pieces ---------- */
+
+.topbar {
+  background: rgba(255, 255, 255, .85);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(148, 163, 184, .2);
+}
+
+.logo-tile {
+  background: linear-gradient(135deg, var(--brand), var(--brand-2));
+  box-shadow: 0 8px 16px -6px var(--brand-glow);
+}
+
+.card {
+  background: #fff;
+  border: 1px solid rgba(148, 163, 184, .25);
+  border-radius: 24px;
+  box-shadow: 0 12px 32px -14px var(--brand-glow);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.card-hover:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 18px 40px -14px var(--brand-glow);
+}
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  border-radius: 28px;
+  padding: 32px 32px 76px;
+  color: #fff;
+  background: linear-gradient(135deg, var(--brand) 0%, var(--brand-2) 70%, #5eead4 100%);
+  box-shadow: 0 20px 40px -18px var(--brand-glow);
+}
+
+.hero::after {
+  content: '';
+  position: absolute;
+  left: -10%;
+  right: -10%;
+  bottom: -70px;
+  height: 110px;
+  background: #f8fafc;
+  border-radius: 50% 50% 0 0;
+}
+
+.hero>* {
+  position: relative;
+  z-index: 1;
+}
+
+.hero-chip {
+  display: inline-block;
+  padding: 4px 14px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  background: rgba(255, 255, 255, .18);
+  border: 1px solid rgba(255, 255, 255, .3);
+}
+
+.hero-bubble {
+  position: absolute;
+  width: 48px;
+  height: 48px;
+  border-radius: 16px;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  box-shadow: 0 10px 20px -8px rgba(0, 0, 0, .3);
+}
+
+.hero-ring {
+  position: absolute;
+  right: 40px;
+  top: 50%;
+  width: 150px;
+  height: 150px;
+  margin-top: -85px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .12);
+  border: 1px solid rgba(255, 255, 255, .25);
+}
+
+.stat-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+}
+
+/* ---------- Tabs and inputs ---------- */
+
+.tabs {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 6px;
+  background: #fff;
+  border-radius: 999px;
+  border: 1px solid rgba(148, 163, 184, .25);
+  box-shadow: 0 6px 16px -10px var(--brand-glow);
+}
+
+.tab {
+  padding: 6px 16px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #475569;
+  transition: background .15s ease, color .15s ease;
+}
+
+.tab:hover {
+  background: #f1f5f9;
+}
+
+.tab.active {
+  background: var(--brand);
+  color: #fff;
+  box-shadow: 0 6px 14px -6px var(--brand);
+}
+
+.soft-input {
+  border-radius: 16px;
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+  transition: border-color .15s ease, box-shadow .15s ease, background .15s ease;
+}
+
+.soft-input:focus {
+  outline: none;
+  background: #fff;
+  border-color: var(--brand-2);
+  box-shadow: 0 0 0 4px rgba(20, 184, 166, .15);
+}
+
+.btn-brand {
+  background: linear-gradient(135deg, var(--brand), var(--brand-2));
+  color: #fff;
+  border-radius: 16px;
+  font-weight: 700;
+  box-shadow: 0 10px 20px -10px var(--brand);
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+
+.btn-brand:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 14px 24px -10px var(--brand);
+}
+
+#printableFormArea {
+  background-color: #fff;
+  color: #0f172a;
+}
+
+/* ---------- Table forms ---------- */
+
+.medical-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 11px;
+}
+
+.medical-table th {
+  background-color: #f1f5f9;
+  color: #0f172a;
+  font-weight: 700;
+  border: 1px solid #94a3b8;
+  padding: 6px 8px;
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.medical-table td {
+  border: 1px solid #cbd5e1;
+  padding: 4px 6px;
+  vertical-align: middle;
+}
+
+.medical-table tbody tr:hover {
+  background-color: #f8fafc;
+}
+
+.medical-table input,
+.medical-table select {
+  width: 100%;
+  border: 1px solid transparent;
+  background-color: transparent;
+  padding: 3px 4px;
+  font-size: 11px;
+  border-radius: 3px;
+  color: #0f172a;
+  transition: border-color 0.15s ease;
+}
+
+.medical-table input:focus,
+.medical-table select:focus {
+  outline: none;
+  background-color: #fff;
+  border-color: #0d9488;
+  box-shadow: 0 0 0 1px #0d9488;
+}
+
+.btn-action-remove {
+  color: #f43f5e;
+  font-weight: bold;
+  font-size: 14px;
+  cursor: pointer;
+  padding: 0 4px;
+  border: none;
+  background: transparent;
+  line-height: 1;
+}
+
+.btn-action-remove:hover {
+  color: #be123c;
+}
+
+/* ---------- Print: A4, form area only ---------- */
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 8mm 10mm 10mm 10mm;
+  }
+
+  body {
+    background: #fff !important;
+  }
+
+  body * {
+    visibility: hidden;
+  }
+
+  .no-print,
+  .no-print * {
+    display: none !important;
+  }
+
+  #printableFormArea,
+  #printableFormArea * {
+    visibility: visible;
+  }
+
+  #printableFormArea {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+    border: none !important;
+    background: #fff !important;
+    color: #000 !important;
+  }
+
+  .medical-table {
+    font-size: 10.5px !important;
+  }
+
+  .medical-table th {
+    background-color: #f3f4f6 !important;
+    color: #000 !important;
+    border: 1px solid #000 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .medical-table td {
+    border: 1px solid #333 !important;
+    color: #000 !important;
+  }
+
+  input,
+  select,
+  textarea {
+    border: none !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    color: #000 !important;
+    font-size: inherit !important;
+    font-weight: 600 !important;
+    padding: 1px 2px !important;
+    appearance: none !important;
+    -webkit-appearance: none !important;
+  }
+
+  .print-underline {
+    border-bottom: 1px solid #000 !important;
+    border-radius: 0 !important;
+  }
+
+  .docx-header-box {
+    border: 1px solid #000 !important;
+    background: #fff !important;
+  }
+
+  tr {
+    page-break-inside: avoid !important;
+  }
+
+  thead {
+    display: table-header-group !important;
+  }
+}
