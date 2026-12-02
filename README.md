@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 # NursingFormHPD
 
 A lightweight web application for Hospital Port Dickson that helps nurses prepare ward documentation faster.
@@ -16,4 +15,4 @@ Enter a patient's NRIC and the app looks up their details in a Google Sheet (nam
 ## Tech
 
 HTML, vanilla JavaScript, Tailwind CSS (CDN), Lucide icons. No build step. Open `nursingformhpd_web_application.html` in a browser.
-=======
+
