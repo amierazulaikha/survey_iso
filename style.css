@@ -556,3 +556,89 @@ table.rp-t1 td, table.rp-t2 td { height: 5mm; vertical-align: top; }
 .ph-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 0 6mm; }
 .ph-st { font-size: 8.5pt; margin-bottom: 1mm; }
 .ph-foot { display: flex; justify-content: space-between; font-size: 8pt; border-top: .8mm double #000; margin-top: 7mm; padding-top: 1mm; }
+
+
+/* ===== Form Search ===== */
+
+.form-search {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 20px 0 0;
+  flex-wrap: wrap;
+}
+
+.form-search-input {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  max-width: 480px;
+}
+
+.form-search-input > svg {
+  position: absolute;
+  left: 14px;
+  width: 18px;
+  height: 18px;
+  color: var(--muted);
+  pointer-events: none;
+}
+
+.form-search-input input {
+  width: 100%;
+  padding: 12px 42px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+  color: var(--ink);
+  font: 500 13px 'Plus Jakarta Sans', sans-serif;
+  transition: border-color .15s, box-shadow .15s;
+}
+
+.form-search-input input:focus { outline: none; border-color: var(--blue-2); box-shadow: 0 0 0 3px rgba(30, 136, 229, .15); }
+
+.form-search-input input::placeholder { color: #8b9aaf; }
+
+.form-search-clear {
+  position: absolute;
+  right: 10px;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.form-search-clear:hover { background: var(--blue-50); color: var(--blue); }
+
+.form-search-clear svg { width: 16px; height: 16px; }
+
+.form-search-result { font-size: 12px; color: var(--muted); font-weight: 600; }
+
+.form-search-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 40px 20px;
+  margin-top: 14px;
+  background: #fff;
+  border: 1px dashed var(--line);
+  border-radius: 14px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.form-search-empty svg { width: 20px; height: 20px; color: var(--blue); }
+
+@media (max-width: 600px) {
+  .form-search { align-items: stretch; }
+  .form-search-input { max-width: 100%; }
+  .form-search-result { width: 100%; }
+}

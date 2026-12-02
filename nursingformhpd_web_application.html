@@ -62,11 +62,37 @@
     <!-- ===== VIEW 2: Forms in a folder ===== -->
     <section id="viewFolder" class="view hidden">
       <nav class="crumbs"><a href="#/">All folders</a><i data-lucide="chevron-right"></i><span id="folderCrumb"></span></nav>
+          
       <div class="intro">
         <h2 id="folderTitle"></h2>
         <p id="folderCount"></p>
       </div>
+
+      <!-- Search Form -->
+      <div class="form-search no-print">
+        <div class="form-search-input">
+          <i data-lucide="search"></i>
+
+          <input
+            type="search"
+            id="formSearchInput"
+            placeholder="Search form name, code or description..."
+            autocomplete="off"
+            aria-label="Search forms in this folder"
+          >
+
+        </div>
+
+        <span id="formSearchResult" class="form-search-result"></span>
+      </div>
+
       <div id="formGrid" class="form-grid"></div>
+
+      <p id="formSearchEmpty" class="form-search-empty hidden">
+        <i data-lucide="search-x"></i>
+        <span>No forms found. Try another search.</span>
+      </p>
+
     </section>
 
     <!-- ===== VIEW 3: Form editor ===== -->
@@ -157,6 +183,10 @@
 
   <!-- Start the app after all forms have registered -->
   <script src="js/app-start.js"></script>
+
+  <!-- Form Search -->
+  <script src="js/form-search.js"></script>
+  
 </body>
 
 </html>
