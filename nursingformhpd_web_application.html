@@ -1,5 +1,3 @@
-//Nursing Form Web App
-
 <!DOCTYPE html>
 <html lang="en">
 
@@ -12,833 +10,153 @@
   <link rel="stylesheet" href="style.css">
 </head>
 
-<body class="text-slate-800 min-h-screen flex flex-col">
+<body>
 
-  <!-- Top bar -->
-  <header class="topbar sticky top-0 z-30 no-print">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
-      <div class="flex items-center gap-3">
-        <div class="logo-tile w-10 h-10 rounded-2xl flex items-center justify-center">
-          <i data-lucide="cross" class="w-5 h-5 text-white"></i>
-        </div>
-        <div>
-          <div class="flex items-center gap-2">
-            <h1 class="text-lg font-extrabold tracking-tight leading-tight">NursingForm<span
-                class="text-teal-700">HPD</span></h1>
-            <span
-              class="text-[10px] bg-teal-50 text-teal-700 px-2 py-0.5 rounded-full font-bold tracking-wide uppercase border border-teal-200">v1.2</span>
-          </div>
-          <p class="text-[11px] text-slate-500">Hospital Port Dickson • Clinical Nursing Documentation</p>
-        </div>
-      </div>
+  <!-- ===== Top bar ===== -->
+  <header class="topbar no-print">
+    <div class="topbar-inner">
+      <a href="#/" class="brand" title="Back to folders">
+        <span class="logo-tile"><i data-lucide="cross"></i></span>
+        <span>
+          <span class="brand-name">NursingForm<b>HPD</b> <em>v2.0</em></span>
+          <span class="brand-sub">Hospital Port Dickson • Clinical Nursing Documentation</span>
+        </span>
+      </a>
 
-      <button id="btnConnectionStatus"
-        class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full text-xs font-bold border active:scale-95 transition cursor-pointer"
+      <button id="btnConnectionStatus" type="button" class="conn-btn"
         title="Click to refresh latest records from Google Sheet">
-        <span id="connIndicatorDot" class="w-2 h-2 rounded-full"></span>
-        <i id="connRefreshIcon" data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+        <span id="connIndicatorDot" class="dot"></span>
+        <i id="connRefreshIcon" data-lucide="refresh-cw"></i>
         <span id="connStatusText">Demographic Data</span>
       </button>
     </div>
   </header>
 
-  <!-- Toast -->
-  <div id="toastNotification"
-    class="fixed top-20 right-4 z-50 -translate-y-24 opacity-0 transition-all duration-300 pointer-events-none no-print">
-    <div class="card px-4 py-3 flex items-center gap-3">
-      <i id="toastIcon" data-lucide="info" class="w-5 h-5 text-teal-600"></i>
-      <div>
-        <p id="toastTitle" class="text-sm font-bold text-slate-900"></p>
-        <p id="toastMsg" class="text-xs text-slate-600"></p>
-      </div>
+  <!-- ===== Toast ===== -->
+  <div id="toastNotification" class="toast no-print">
+    <i id="toastIcon" data-lucide="info"></i>
+    <div>
+      <p id="toastTitle" class="toast-title"></p>
+      <p id="toastMsg" class="toast-msg"></p>
     </div>
   </div>
 
-  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex-1 w-full space-y-6">
+  <main class="page no-print-shell">
 
-    <!-- Hero -->
-    <section class="hero no-print">
-      <span class="hero-chip">● NURSING PANEL · <span id="todayLabel"></span></span>
-      <h2 class="text-3xl font-extrabold mt-3">Nursing Forms</h2>
-      <p class="text-sm text-white/80 max-w-md mt-2">Search a patient by NRIC, choose the ward and form, then print or
-        save as PDF.</p>
-      <div class="hero-ring"></div>
-      <div class="hero-bubble bg-amber-400" style="top: 24px; right: 32px"><i data-lucide="clipboard-list"
-          class="w-6 h-6"></i></div>
-      <div class="hero-bubble bg-cyan-400" style="bottom: 84px; right: 130px"><i data-lucide="stethoscope"
-          class="w-6 h-6"></i></div>
+    <!-- ===== VIEW 1: Folders ===== -->
+    <section id="viewHome" class="view">
+      <div class="intro">
+        <h2>Nursing Forms</h2>
+        <p>Select a folder, choose a form, fill it in, then preview and print or save as PDF.</p>
+      </div>
+
+      <div class="stats">
+        <div class="stat"><i data-lucide="users"></i><div><b id="statRecords">0</b><span>Patient records</span></div></div>
+        <div class="stat"><i data-lucide="file-text"></i><div><b id="statForms">0</b><span>Forms available</span></div></div>
+        <div class="stat"><i data-lucide="clock"></i><div><b id="statSync">--:--</b><span>Last synced</span></div></div>
+      </div>
+
+      <div id="folderGrid" class="folder-grid"></div>
     </section>
 
-    <!-- Stats -->
-    <section class="grid grid-cols-1 sm:grid-cols-3 gap-4 no-print">
-      <div class="card card-hover p-6">
-        <div class="stat-icon bg-teal-50 text-teal-600 mb-4"><i data-lucide="users" class="w-5 h-5"></i></div>
-        <div class="text-3xl font-extrabold" id="statRecords">0</div>
-        <div class="text-[11px] font-bold text-slate-400 tracking-widest mt-1">PATIENT RECORDS</div>
+    <!-- ===== VIEW 2: Forms in a folder ===== -->
+    <section id="viewFolder" class="view hidden">
+      <nav class="crumbs"><a href="#/">All folders</a><i data-lucide="chevron-right"></i><span id="folderCrumb"></span></nav>
+      <div class="intro">
+        <h2 id="folderTitle"></h2>
+        <p id="folderCount"></p>
       </div>
-      <div class="card card-hover p-6">
-        <div class="stat-icon bg-amber-50 text-amber-600 mb-4"><i data-lucide="file-text" class="w-5 h-5"></i></div>
-        <div class="text-3xl font-extrabold" id="statForms">0</div>
-        <div class="text-[11px] font-bold text-slate-400 tracking-widest mt-1">FORMS AVAILABLE</div>
-      </div>
-      <div class="card card-hover p-6">
-        <div class="stat-icon bg-sky-50 text-sky-600 mb-4"><i data-lucide="clock" class="w-5 h-5"></i></div>
-        <div class="text-3xl font-extrabold" id="statSync">--:--</div>
-        <div class="text-[11px] font-bold text-slate-400 tracking-widest mt-1">LAST SYNCED</div>
-      </div>
+      <div id="formGrid" class="form-grid"></div>
     </section>
 
-    <!-- Ward tabs -->
-    <div class="tabs no-print" id="wardTabs"></div>
+    <!-- ===== VIEW 3: Form editor ===== -->
+    <section id="viewEditor" class="view hidden">
+      <div class="toolbar no-print">
+        <button id="btnBackFolder" type="button" class="btn btn-ghost"><i data-lucide="arrow-left"></i><span>Back to folder</span></button>
+        <div class="tb-title">
+          <span id="edFolder" class="tb-eyebrow"></span>
+          <h2 id="edTitle"></h2>
+          <span id="edCode" class="tb-code"></span>
+        </div>
+        <div class="tb-actions">
+          <button id="btnReset" type="button" class="btn btn-ghost" title="Clear everything you typed in this form"><i data-lucide="rotate-ccw"></i><span>Reset form</span></button>
+          <button id="btnPreview" type="button" class="btn btn-primary"><i data-lucide="eye"></i><span>PREVIEW</span></button>
+        </div>
+      </div>
 
-    <!-- Search panel -->
-    <div class="card p-5 sm:p-6 no-print">
-      <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-end">
-        <div class="md:col-span-4">
-          <label for="nricInput" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
-            No. Kad Pengenalan Pesakit (NRIC)
-          </label>
-          <div class="relative">
-            <input type="text" id="nricInput" maxlength="12" inputmode="numeric"
-              placeholder="e.g. 040921050202 (12 digit)"
-              class="soft-input w-full text-sm font-medium p-3 pr-20 font-mono tracking-wide" />
-            <button id="btnClearNric" type="button"
-              class="absolute right-2 top-2.5 text-xs text-slate-400 hover:text-slate-600 px-2 py-1 hidden">Clear</button>
+      <!-- Patient lookup (existing Google Sheet integration) -->
+      <div id="patientBar" class="patientbar no-print">
+        <div class="pb-field">
+          <label for="nricInput">No. Kad Pengenalan Pesakit (NRIC)</label>
+          <div class="pb-input">
+            <input type="text" id="nricInput" maxlength="12" inputmode="numeric" placeholder="e.g. 040921050202 (12 digit)" autocomplete="off">
+            <button id="btnClearNric" type="button" class="hidden">Clear</button>
           </div>
         </div>
-
-        <div class="md:col-span-5">
-          <label for="formTypeSelect" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
-            Pilihan Borang Kejururawatan (Nursing Form)
-          </label>
-          <select id="formTypeSelect" class="soft-input w-full text-sm font-medium p-3 cursor-pointer"></select>
-        </div>
-
-        <div class="md:col-span-3 flex items-center gap-2">
-          <button id="btnPreviewForm" type="button"
-            class="btn-brand flex-1 text-sm py-3 px-4 flex items-center justify-center gap-2">
-            <i data-lucide="eye" class="w-4 h-4"></i>
-            <span>Preview Form</span>
-          </button>
-          <button id="btnPrintForm" type="button" title="Print or Save as PDF"
-            class="soft-input hover:bg-slate-100 text-slate-700 p-3">
-            <i data-lucide="printer" class="w-4 h-4"></i>
-          </button>
-        </div>
-      </div>
-
-      <div
-        class="mt-4 pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between text-xs text-slate-500 gap-2">
-        <div class="flex items-center gap-2">
+        <button id="btnSearchPatient" type="button" class="btn btn-outline"><i data-lucide="search"></i><span>Fetch patient details</span></button>
+        <div class="pb-status">
           <span id="matchBadge"></span>
-          <span id="patientSummaryLine" class="text-slate-600 hidden"></span>
+          <span id="patientSummaryLine" class="hidden"></span>
+          <span class="pb-meta"><span id="lastSyncedTime"></span> <span id="activeRecordCount"></span></span>
         </div>
-        <div class="flex items-center gap-3 text-[11px] text-slate-400">
-          <span id="lastSyncedTime" class="text-teal-700 font-medium"></span>
-          <span id="activeRecordCount"></span>
-        </div>
-      </div>
-    </div>
-
-    <!-- Form preview -->
-    <div class="card overflow-hidden">
-      <div
-        class="bg-slate-50/80 px-6 py-3.5 border-b border-slate-200 flex flex-wrap items-center justify-between gap-3 no-print">
-        <div class="flex items-center gap-2">
-          <span class="font-bold text-xs uppercase tracking-wider text-slate-500">Active Form View:</span>
-          <span id="ribbonFormTitle"
-            class="text-xs font-bold text-teal-800 bg-teal-50 px-3 py-1 rounded-full border border-teal-200"></span>
-        </div>
-        <button id="btnRowAdd"
-          class="text-xs font-bold text-teal-700 hover:bg-teal-50 bg-white border border-teal-300 px-3 py-1.5 rounded-full flex items-center gap-1">
-          <i data-lucide="plus" class="w-3.5 h-3.5"></i>
-          <span>Add Row</span>
-        </button>
       </div>
 
-      <div class="p-6 md:p-8 min-h-[500px]" id="printableFormArea">
-        <div id="activeFormContent" class="w-full max-w-5xl mx-auto"></div>
+      <div id="formWrap" class="paper-wrap"><div id="formRoot"></div></div>
+    </section>
+
+    <!-- ===== VIEW 4: Preview ===== -->
+    <section id="viewPreview" class="view hidden">
+      <div class="toolbar no-print">
+        <button id="btnBackEdit" type="button" class="btn btn-ghost"><i data-lucide="pencil"></i><span>BACK TO EDIT</span></button>
+        <div class="tb-title">
+          <span class="tb-eyebrow">Preview</span>
+          <h2 id="pvTitle"></h2>
+          <span id="pvOrient" class="tb-code"></span>
+        </div>
+        <div class="tb-actions">
+          <button id="btnPrint" type="button" class="btn btn-primary"><i data-lucide="printer"></i><span>PRINT</span></button>
+          <button id="btnSavePdf" type="button" class="btn btn-outline"><i data-lucide="file-down"></i><span>SAVE AS PDF</span></button>
+        </div>
       </div>
-    </div>
+      <p class="pv-hint no-print">To save a PDF, click <b>SAVE AS PDF</b> and choose <b>Save as PDF</b> as the destination in your browser's print dialog.</p>
+      <div id="previewWrap" class="paper-wrap"><div id="previewRoot"></div></div>
+    </section>
   </main>
 
-  <footer class="bg-white/80 border-t border-slate-200 py-4 text-center text-xs text-slate-400 mt-auto no-print">
-    <div class="max-w-7xl mx-auto px-4 flex flex-wrap items-center justify-between gap-2">
-      <div>Hospital Port Dickson • Unit Kejururawatan • Sistem Dokumentasi Bersepadu</div>
-      <div class="flex items-center gap-2 text-teal-700">
-        <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
-        <span>Clinical Patient Data Confidentiality Adhered</span>
-      </div>
-    </div>
+  <footer class="footer no-print">
+    <div>Hospital Port Dickson • Unit Kejururawatan • Sistem Dokumentasi Bersepadu</div>
+    <div class="footer-note"><i data-lucide="shield-check"></i><span>Draft digital forms — not an approved hospital system until reviewed by HPD</span></div>
   </footer>
 
-  <script>
-    const SHEET_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSToigluWf_hxsKflcRhGL9lK11W8uB4rXNPW6mbZ5xT5YCFZ0q-_PaHOsTPTjkAis0J_P0o1jXHxBP/pub?gid=1125779580&single=true&output=csv";
-
-    const FORMS = {
-      dressing_chart: 'Dressing Chart (Carta Cucian Luka)',
-      surat_masuk_wad: 'Surat Arahan Masuk Ward',
-      morse_fall_scale: 'Morse Fall Scale (Penilaian Risiko Jatuh)',
-      ag_monitoring: 'AG Monitoring (Alimentary / Blood Glucose Monitoring)',
-      circulation_chart: 'Circulation Chart (Carta Peredaran Darah Periferal)',
-      drain_chart: 'Drain Chart (Carta Saliran Pembedahan)',
-      intake_output_chart: 'Intake / Output Chart (Carta Masukan & Pengeluaran)',
-      // Forms below have no dedicated layout yet. They open with the patient header and a blank notes area.
-      mdro: 'MDRO Surveillance Form',
-      gastroscopy: 'Gastroscopy',
-      laboratory_request: 'Laboratory Request Form',
-      request_for_myocardial_perfusion: 'Request for Myocardial Perfusion Study'
-    };
-
-    // Forms shown under each ward tab. `null` = show every form.
-    // Example: 'Wad Akasia': ['morse_fall_scale', 'dressing_chart', 'mdro']
-    const WARDS = {
-      'All': null,
-      'URPD & Nursing': null,
-      'Wad Cempaka': null,
-      'Wad Akasia': null
-    };
-
-    let patientDatabase = [];
-    let currentForm = 'dressing_chart';
-    let currentWard = 'All';
-
-    const $ = id => document.getElementById(id);
-
-    /* ---------- Data helpers ---------- */
-
-    const sanitizeIC = s => String(s || '').replace(/\D/g, '');
-
-    function cleanFieldValue(val) {
-      const v = String(val || '').trim();
-      return ['tiada', 'tidak pasti', 'none', 'null', 'undefined', 'n/a', '-', '--'].includes(v.toLowerCase()) ? '' : v;
-    }
-
-    // Malaysian NRIC (YYMMDD-PB-###G) -> age in years
-    function calculateAgeFromNRIC(nric) {
-      const ic = sanitizeIC(nric);
-      if (ic.length < 6) return '';
-      const yy = +ic.slice(0, 2), mm = +ic.slice(2, 4) - 1, dd = +ic.slice(4, 6);
-      if (mm < 0 || mm > 11 || dd < 1 || dd > 31) return '';
-
-      const today = new Date();
-      const year = yy <= today.getFullYear() % 100 ? 2000 + yy : 1900 + yy;
-      const birth = new Date(year, mm, dd);
-      let age = today.getFullYear() - birth.getFullYear();
-      if (today.getMonth() < mm || (today.getMonth() === mm && today.getDate() < dd)) age--;
-      return age >= 0 ? String(age) : '';
-    }
-
-    // Header synonyms used by the Google Form -> fields the app reads
-    const FIELD_ALIASES = {
-      'KAD PENGENALAN PESAKIT': ['KAD PENGENALAN', 'IC', 'NO KP', 'NRIC'],
-      'NAMA PESAKIT': ['NAMA', 'NAME'],
-      'NO MRN': ['MRN', 'RN', 'PENDAFTARAN'],
-      'UMUR': ['UMUR', 'AGE'],
-      'WAD': ['WAD', 'WARD'],
-      'KATIL': ['KATIL', 'BED'],
-      'DIAGNOSIS': ['DIAGNOS', 'PENYAKIT']
-    };
-
-    function parseCSV(text) {
-      const lines = text.trim().split(/\r\n|\n/);
-      if (lines.length < 2) return [];
-      const headers = lines[0].split(',').map(h => h.trim().replace(/^"|"$/g, '').toUpperCase());
-      const cell = /(?:,|^)("(?:[^"]|"")*"|[^",]*)/g;
-
-      return lines.slice(1).filter(l => l.trim()).map(line => {
-        const values = [...line.matchAll(cell)].map(m => cleanFieldValue(m[1].replace(/^"|"$/g, '').replace(/""/g, '"')));
-        const row = {};
-        headers.forEach((h, i) => row[h] = values[i] || '');
-
-        for (const [key, hints] of Object.entries(FIELD_ALIASES)) {
-          if (!row[key]) {
-            const found = headers.find(h => hints.some(hint => h.includes(hint)));
-            if (found) row[key] = row[found];
-          }
-        }
-        return row;
-      });
-    }
-
-    // One place that turns a sheet row (or nothing) into display fields
-    function patientFields(p) {
-      const g = key => cleanFieldValue(p ? p[key] : '');
-      const ic = sanitizeIC((p && p['KAD PENGENALAN PESAKIT']) || $('nricInput').value);
-      return {
-        name: g('NAMA PESAKIT'), mrn: g('NO MRN'), ward: g('WAD'), bed: g('KATIL'),
-        diag: g('DIAGNOSIS'), ic, age: calculateAgeFromNRIC(ic) || g('UMUR')
-      };
-    }
-
-    const searchPatientByNric = nric => {
-      const clean = sanitizeIC(nric);
-      return clean ? patientDatabase.find(p => sanitizeIC(p['KAD PENGENALAN PESAKIT']) === clean) || null : null;
-    };
-
-    /* ---------- Sync with Google Sheet ---------- */
-
-    const BTN_BASE = 'inline-flex items-center gap-2 px-3.5 py-2 rounded-full text-xs font-bold border active:scale-95 transition cursor-pointer ';
-    const BTN_OK = BTN_BASE + 'bg-emerald-50 text-emerald-700 border-emerald-200 hover:bg-emerald-100';
-    const BTN_OFFLINE = BTN_BASE + 'bg-amber-50 text-amber-700 border-amber-200 hover:bg-amber-100';
-
-    function setConnection(online, label) {
-      $('btnConnectionStatus').className = online ? BTN_OK : BTN_OFFLINE;
-      $('connIndicatorDot').className = 'w-2 h-2 rounded-full ' + (online ? 'bg-emerald-500 animate-pulse' : 'bg-amber-500');
-      $('connStatusText').innerText = label;
-    }
-
-    function updateRecordCount() {
-      $('activeRecordCount').innerText = `• ${patientDatabase.length} records loaded`;
-      $('statRecords').innerText = patientDatabase.length;
-    }
-
-    async function fetchFromGoogleSheet(showToast = true) {
-      $('connStatusText').innerText = 'Syncing...';
-      $('connRefreshIcon').classList.add('animate-spin');
-      try {
-        // Timestamp bypasses the browser cache so new form responses appear immediately
-        const res = await fetch(`${SHEET_URL}&_ts=${Date.now()}`);
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const records = parseCSV(await res.text());
-        if (!records.length) throw new Error('Parsed 0 records');
-
-        patientDatabase = records;
-        localStorage.setItem('nursing_hpd_patients', JSON.stringify(records));
-        updateRecordCount();
-
-        const time = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-        $('lastSyncedTime').innerText = `• Synced: ${time}`;
-        $('statSync').innerText = time;
-        setConnection(true, 'Demographic Data');
-        if (showToast) showNotification('Google Sheet Synced', `Updated with ${records.length} records.`);
-
-        const nric = $('nricInput').value.trim();
-        if (nric) {
-          const found = searchPatientByNric(nric);
-          updatePatientStatusBar(found, nric);
-          renderFormView(currentForm, found);
-        }
-        return true;
-      } catch (err) {
-        console.warn('Google Sheet fetch error:', err);
-        setConnection(false, 'Demographic Data (Offline)');
-        if (showToast) showNotification('Sync Failed', 'Could not sync from live Google Sheet. Working from cached data.', false);
-        return false;
-      } finally {
-        $('connRefreshIcon').classList.remove('animate-spin');
-      }
-    }
-
-    /* ---------- UI feedback ---------- */
-
-    function showNotification(title, message, ok = true) {
-      $('toastTitle').innerText = title;
-      $('toastMsg').innerText = message;
-      const icon = $('toastIcon');
-      icon.setAttribute('data-lucide', ok ? 'check-circle-2' : 'alert-circle');
-      icon.setAttribute('class', 'w-5 h-5 ' + (ok ? 'text-emerald-600' : 'text-amber-600'));
-      lucide.createIcons();
-
-      const toast = $('toastNotification');
-      toast.classList.remove('opacity-0', '-translate-y-24');
-      setTimeout(() => toast.classList.add('opacity-0', '-translate-y-24'), 3500);
-    }
-
-    const BADGE_BASE = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full font-semibold ';
-    const BADGES = {
-      idle: [BADGE_BASE + 'bg-slate-100 text-slate-600', 'bg-slate-400', 'Awaiting NRIC Search'],
-      found: [BADGE_BASE + 'bg-emerald-100 text-emerald-800 border border-emerald-300', 'bg-emerald-500 animate-pulse', 'Match Found in Demografik Sheet'],
-      missing: [BADGE_BASE + 'bg-amber-100 text-amber-800 border border-amber-300', 'bg-amber-500', 'No match in Google Sheet']
-    };
-
-    function updatePatientStatusBar(patient, query) {
-      const summary = $('patientSummaryLine');
-      const state = !query ? 'idle' : patient ? 'found' : 'missing';
-      const [cls, dot, label] = BADGES[state];
-      $('matchBadge').className = cls;
-      $('matchBadge').innerHTML = `<span class="w-2 h-2 rounded-full ${dot}"></span><span>${label}</span>`;
-
-      summary.classList.toggle('hidden', state === 'idle');
-      if (state === 'idle') return;
-
-      const f = patientFields(patient);
-      const age = f.age ? ` | Umur auto-kira: ${f.age} tahun` : '';
-      summary.innerHTML = patient
-        ? `<strong>${f.name || 'Nama Pesakit'}</strong>${f.mrn ? ` (MRN: ${f.mrn})` : ''}${f.ward ? ' • ' + f.ward : ''}${f.bed ? ' • Katil: ' + f.bed : ''}${age}`
-        : `No record for NRIC: <span class="font-mono">${f.ic}</span>${age}. Demographic fields left blank.`;
-    }
-
-    /* ---------- Form building blocks ---------- */
-
-    const input = (type = 'text', value = '', ph = '', extra = '') =>
-      `<input type="${type}" class="w-full text-xs p-1 border rounded ${extra}" value="${value}" placeholder="${ph}" />`;
-    const select = (options, blank = '-') =>
-      `<select class="w-full text-xs p-1 border rounded bg-white"><option value="">${blank}</option>${options.map(o => `<option>${o}</option>`).join('')}</select>`;
-    const td = (content, cls = '') => `<td class="border-r border-slate-300 p-1.5 ${cls}">${content}</td>`;
-    const removeTd = `<td class="p-1.5 text-center no-print"><button onclick="this.closest('tr').remove()" class="btn-action-remove">&times;</button></td>`;
-    const row = (cells, cls = 'text-center') => `<tr class="${cls}">${cells.join('')}${removeTd}</tr>`;
-    const th = (label, cls = '') => `<th class="${cls}">${label}</th>`;
-
-    const tableHtml = (headers, rowsHtml) => `
-      <div class="overflow-x-auto border border-slate-400 rounded-lg">
-        <table class="medical-table text-left" id="dynamicTable">
-          <thead><tr>${headers}${headers.includes('Action') ? '' : '<th class="w-10 no-print">Action</th>'}</tr></thead>
-          <tbody id="tableBody">${rowsHtml}</tbody>
-        </table>
-      </div>`;
-
-    const repeat = (n, fn) => Array.from({ length: n }, fn).join('');
-
-    const diagnosisLine = (label, value, ph) => `
-      <div class="flex items-baseline gap-2 text-xs mt-1">
-        <span class="font-bold text-slate-900 whitespace-nowrap">${label}</span>
-        <input type="text" class="flex-1 bg-transparent border-b border-dotted border-slate-500 pb-0.5 text-xs font-semibold focus:outline-none focus:border-teal-600 print-underline" value="${value}" placeholder="${ph}" />
-      </div>`;
-
-    function standardHeader(title, code, p) {
-      const f = patientFields(p);
-      const field = (label, value, span, extra = '') => `
-        <div class="${span} flex items-center gap-1.5">
-          <span class="font-bold text-slate-700 min-w-[40px]">${label}</span>
-          <input type="text" class="w-full bg-white border border-slate-300 rounded px-2 py-1 text-xs focus:ring-1 focus:ring-teal-500 ${extra}" value="${value}" />
-        </div>`;
-      return `
-        <div class="border-b-2 border-slate-900 pb-4 mb-4">
-          <div class="text-center mb-4">
-            <h2 class="text-xs uppercase font-semibold tracking-widest text-slate-500">KEMENTERIAN KESIHATAN MALAYSIA</h2>
-            <h1 class="text-xl sm:text-2xl font-black tracking-tight uppercase">HOSPITAL PORT DICKSON</h1>
-            <div class="inline-block mt-1 bg-slate-900 text-white font-bold text-sm sm:text-base px-4 py-0.5 rounded uppercase tracking-wider">${title}</div>
-            ${code ? `<div class="text-[10px] text-slate-500 font-mono mt-0.5">${code}</div>` : ''}
-          </div>
-          <div class="bg-slate-50/80 p-3 sm:p-4 rounded-xl border border-slate-300 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3 text-xs">
-            ${field('Nama:', f.name, 'lg:col-span-4', 'font-semibold')}
-            ${field('KP / NRIC:', f.ic, 'lg:col-span-3', 'font-mono')}
-            ${field('MRN:', f.mrn, 'lg:col-span-3', 'font-mono font-semibold')}
-            ${field('Age:', f.age, 'lg:col-span-2')}
-            ${field('Ward:', f.ward, 'lg:col-span-3')}
-            ${field('Bed:', f.bed, 'lg:col-span-2')}
-            ${field('Diagnosis:', f.diag, 'lg:col-span-7')}
-          </div>
-        </div>`;
-    }
-
-    // Header used by the Dressing and Circulation charts
-    function inlineHeader(title, subtitle, f, showAge, diagLabel, diagPh) {
-      const item = (label, value, blank) => `<span>${label}: <strong class="text-slate-900">${value || blank}</strong></span>`;
-      return `
-        <div class="border-b-2 border-slate-900 pb-3 mb-4">
-          <div class="flex flex-wrap items-center justify-between border-b border-slate-300 pb-2 mb-2">
-            <div>
-              <span class="text-[10px] uppercase font-bold tracking-widest text-slate-500">HOSPITAL PORT DICKSON</span>
-              <h1 class="text-xl font-black tracking-tight uppercase">${title}</h1>
-              ${subtitle ? `<p class="text-[11px] text-slate-500 font-medium">${subtitle}</p>` : ''}
-            </div>
-            <div class="text-xs text-slate-700 flex flex-wrap gap-3 font-mono font-semibold">
-              ${item('NAMA', f.name, '………………………………')}
-              ${item('MRN', f.mrn, '……………………')}
-              ${showAge ? item('AGE', f.age && f.age + ' Thn', '……') : ''}
-              ${item('WARD', f.ward, '…………')}
-              ${item('BED', f.bed, '……')}
-            </div>
-          </div>
-          ${diagnosisLine(diagLabel, f.diag, diagPh)}
-        </div>`;
-    }
-
-    /* ---------- Row-based forms ---------- */
-
-    // `d` = defaults for rows added with the "Add Row" button (empty for the initial blank rows)
-    const ROW_FORMS = {
-      dressing_chart: {
-        rows: 6,
-        headers: [th('Date', 'w-28'), th('Frequency', 'w-32'), th('Type of', 'w-44'), th('Condition', 'min-w-[180px]'),
-        th('Investigation', 'min-w-[160px]'), th('Remark', 'min-w-[140px]')].join(''),
-        row: d => row([
-          td(input('date', d.today)),
-          td(select(['OD (Once daily)', 'BD (Twice daily)', 'TDS (Three times)', 'PRN (When necessary)'])),
-          td(input('text', '', d.on && 'Type of dressing')),
-          td(input('text', '', d.on && 'Wound condition')),
-          td(input('text', '', d.on && 'Investigation / swab')),
-          td(input('text', '', d.on && 'Staff Name / RN'))
-        ], 'hover:bg-slate-50')
-      },
-      circulation_chart: {
-        rows: 8,
-        headers: [th('Date', 'w-28'), th('Time', 'w-24'), th('Pulse', 'w-28'), th('Movement', 'w-32'), th('Sensation', 'w-32'),
-        th('Warmth', 'w-28'), th('Colour', 'w-28'), th('Remark', 'min-w-[140px]')].join(''),
-        row: d => row([
-          td(input('date', d.today)),
-          td(input('time', d.now)),
-          td(input('text', d.on ? 'Palpable' : '', '', 'text-center')),
-          td(input('text', d.on ? 'Intact' : '', '', 'text-center')),
-          td(input('text', d.on ? 'Normal' : '', '', 'text-center')),
-          td(input('text', d.on ? 'Warm' : '', '', 'text-center')),
-          td(input('text', d.on ? 'Pink (CRT < 2s)' : '', '', 'text-center')),
-          td(input('text', '', d.on && 'Remarks & Nurse name'), 'text-left')
-        ])
-      },
-      drain_chart: {
-        rows: 10,
-        headers: [th('Date', 'w-32'), th('Time', 'w-28'), th('Amount', 'w-36'), th('Remark', 'min-w-[200px]'), th('Sign', 'w-36')].join(''),
-        row: d => row([
-          td(input('date', d.today)),
-          td(input('time', d.now)),
-          td(input('text', '', d.on && 'e.g. 25 mls', 'font-mono font-bold text-center')),
-          td(input('text', '', d.on && 'Colour & nature of fluid'), 'text-left'),
-          td(input('text', '', d.on && 'Nurse Sign', 'text-center'))
-        ])
-      },
-      ag_monitoring: {
-        rows: 1,
-        headers: [th('Date', 'w-28'), th('Time', 'w-24'), th('Timing / Sesi', 'w-32'), th('HGT (mmol/L)', 'w-32'), th('Insulin Dos / Ubat', 'w-36'),
-        th('Symptoms / Nota', 'min-w-[160px]'), th('Nurse Sign', 'w-28')].join(''),
-        row: d => row([
-          td(input('date', d.today)),
-          td(input('time', d.now)),
-          td(select(['Pre-Breakfast', 'Post-Breakfast', 'Pre-Lunch', 'Pre-Dinner', 'Bedtime (10pm)', '2am / 3am'])),
-          td(input('text', '', d.on && 'mmol/L', 'font-mono font-bold text-center text-teal-800')),
-          td(input('text', '', d.on && 'Insulin dose', 'text-center')),
-          td(input('text', '', d.on && 'Clinical notes'), 'text-left'),
-          td(input('text', '', d.on && 'Sign', 'text-center'))
-        ])
-      },
-      intake_output_chart: {
-        rows: 1,
-        headers: `
-          <th rowspan="2" class="w-24">Time</th>
-          <th colspan="3" class="bg-teal-100 text-teal-900">Intake (Masukan - mL)</th>
-          <th colspan="3" class="bg-amber-100 text-amber-900">Output (Pengeluaran - mL)</th>
-          <th rowspan="2" class="min-w-[140px]">Balance / Nota</th>
-          <th rowspan="2" class="w-20">Sign</th>
-          <th rowspan="2" class="w-10 no-print">Action</th>`,
-        subHeaders: `<tr><th>Oral / RTF</th><th>Parenteral / IV</th><th class="bg-teal-50">Subtotal</th>
-                     <th>Urine</th><th>Drain / Vomit</th><th class="bg-amber-50">Subtotal</th></tr>`,
-        row: d => row([
-          td(input('time', d.now)),
-          td(input('number', '', d.on && '0', 'text-center')),
-          td(input('number', '', d.on && '0', 'text-center')),
-          td('-', 'bg-teal-50/50 font-bold font-mono'),
-          td(input('number', '', d.on && '0', 'text-center')),
-          td(input('number', '', d.on && '0', 'text-center')),
-          td('-', 'bg-amber-50/50 font-bold font-mono'),
-          td(input('text', '', d.on && 'Notes'), 'text-left'),
-          td(input('text', '', d.on && 'Sign', 'text-center'))
-        ])
-      }
-    };
-
-    const blankDefaults = { on: false, today: '', now: '' };
-    const newRowDefaults = () => ({
-      on: true,
-      today: new Date().toISOString().split('T')[0],
-      now: new Date().toTimeString().slice(0, 5)
-    });
-
-    function renderRowForm(key, p) {
-      const cfg = ROW_FORMS[key];
-      const f = patientFields(p);
-      let header = '';
-
-      if (key === 'dressing_chart') {
-        header = inlineHeader('DRESSING CHART', '', f, false, 'Diagnosis :', '…………………………………………………………………………………………');
-      } else if (key === 'circulation_chart') {
-        header = inlineHeader('CIRCULATION CHART', 'Carta Pemantauan Peredaran Darah Periferal & Neurovaskular', f, true,
-          'Diagnosis / Affected Limb :', 'e.g. Right lower limb fracture / Post-op OR-IF');
-      } else if (key === 'drain_chart') {
-        const line = (label, value, cls = '') => `
-          <div class="flex items-center ${cls}">
-            <span class="w-16 font-bold text-slate-800">${label}</span><span class="mr-2 font-bold">:</span>
-            <input type="text" class="flex-1 bg-transparent border-b border-dotted border-slate-500 font-semibold text-xs px-1 focus:outline-none focus:border-teal-600 print-underline" value="${value}" />
-          </div>`;
-        header = `
-          <div class="docx-header-box border-2 border-slate-900 p-4 mb-4 font-mono text-xs bg-white">
-            <div class="text-center font-bold mb-3">
-              <h1 class="text-base tracking-widest uppercase font-black">DRAIN CHART</h1>
-              <h2 class="text-sm uppercase tracking-wider text-slate-800">HOSPITAL PORT DICKSON</h2>
-            </div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-2 border-t border-b border-slate-400 py-3">
-              ${line('NAMA', f.name)}${line('WARD', f.ward)}${line('MRN', f.mrn)}${line('BED', f.bed)}
-              ${line('AGE', f.age && f.age + ' TAHUN', 'sm:col-span-2')}
-            </div>
-          </div>`;
-      } else {
-        const titles = {
-          ag_monitoring: ['AG MONITORING / CARTA PEMANTAUAN GLUKOSA (HGT)', 'HPD/NUR/AGM-05'],
-          intake_output_chart: ['INTAKE / OUTPUT CHART (CARTA I/O)', 'HPD/NUR/IO-07']
-        };
-        header = standardHeader(...titles[key], p);
-      }
-
-      const table = tableHtml(cfg.headers, repeat(cfg.rows, () => cfg.row(blankDefaults)))
-        .replace('</tr></thead>', cfg.subHeaders ? '</tr>' + cfg.subHeaders + '</thead>' : '</tr></thead>');
-      return `<div>${header}${table}</div>`;
-    }
-
-    function addNewTableRow() {
-      const cfg = ROW_FORMS[currentForm];
-      const tbody = $('tableBody');
-      if (cfg && tbody) tbody.insertAdjacentHTML('beforeend', cfg.row(newRowDefaults()));
-    }
-
-    /* ---------- Forms without a dedicated layout yet ---------- */
-
-    function renderPlainForm(key, p) {
-      return `
-        <div>
-          ${standardHeader(FORMS[key].toUpperCase(), '', p)}
-          <div class="no-print mb-4 p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-800">
-            Layout for this form is not built yet. The patient details above are filled in automatically, and you can type notes below or print the page.
-          </div>
-          <textarea class="w-full border border-slate-300 rounded-lg p-3 text-xs" rows="18"></textarea>
-        </div>`;
-    }
-
-    /* ---------- Admission letter ---------- */
-
-    function renderSuratArahanMasukWard(p) {
-      const f = patientFields(p);
-      const label = text => `<span class="font-bold text-slate-700">${text}</span>`;
-      const box = (ph = '') => `<input type="text" class="w-full p-1.5 border rounded mt-1" placeholder="${ph}" />`;
-      const signature = (title, lines) => `
-        <div class="space-y-1">
-          <div class="border-b border-slate-400 h-10 w-48"></div>
-          <p class="font-bold text-slate-800">${title}</p>
-          ${lines.map(l => `<p class="text-slate-500">${l}</p>`).join('')}
-        </div>`;
-
-      return `
-        <div>
-          ${standardHeader('SURAT ARAHAN KEMASUKAN WAD (ADMISSION ORDER)', 'HPD/ADM/01', p)}
-          <div class="border border-slate-400 p-5 rounded-lg space-y-4 text-xs leading-relaxed">
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pb-3 border-b border-slate-200">
-              <div>
-                <label class="font-bold text-slate-700 block mb-1">Kepada Jururawat Yang Menjaga (Sister In-Charge):</label>
-                <input type="text" class="w-full p-2 border rounded font-medium" value="${f.ward}" />
-              </div>
-              <div>
-                <label class="font-bold text-slate-700 block mb-1">Tarikh & Masa Arahan:</label>
-                <input type="datetime-local" class="w-full p-2 border rounded font-medium" />
-              </div>
-            </div>
-
-            <p class="font-medium text-slate-800">
-              Sila masukkan penama pesakit di atas: <strong>${f.name}</strong> (No. K/P: <strong>${f.ic}</strong>) ke dalam wad di bawah jagaan:
-            </p>
-
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
-              <div>${label('Disiplin / Jabatan:')}${box()}</div>
-              <div>${label('Pakar / Doktor Bertugas:')}${box()}</div>
-              <div>${label('Jenis Kemasukan:')}
-                <select class="w-full p-1.5 border rounded mt-1 bg-white">
-                  <option value="">-- Sila Pilih --</option>
-                  <option>Kecemasan (Emergency)</option>
-                  <option>Elektif (Elective Admission)</option>
-                  <option>Rujukan Klinik Pakar</option>
-                  <option>Pemindahan Wad (Transfer)</option>
-                </select>
-              </div>
-            </div>
-
-            <div>${label('Pelan Rawatan & Arahan Segera (Initial Orders):')}
-              <textarea class="w-full p-2.5 border rounded mt-1 text-xs" rows="3"></textarea>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-6 border-t border-slate-200">
-              ${signature('Tandatangan & Cop Pegawai Perubatan:', ['Nama: ', 'No. MMC: '])}
-              ${signature('Diterima oleh (Jururawat Wad):', ['Nama & Jawatan: ', 'Tarikh & Masa Masuk Wad: '])}
-            </div>
-          </div>
-        </div>`;
-    }
-
-    /* ---------- Morse Fall Scale ---------- */
-
-    const MORSE_ITEMS = [
-      ['Sejarah Jatuh (History of Falling)', 'Tidak (0) / Ya dalam masa 3 bulan (25)',
-        [['Tidak (0)', 0], ['Ya (25)', 25]]],
-      ['Diagnosis Sekunder (Secondary Diagnosis)', 'Tiada (0) / Ada ≥ 2 diagnosis (15)',
-        [['Tidak (0)', 0], ['Ya (15)', 15]]],
-      ['Bantuan Ambulatori (Ambulatory Aid)', 'Tiada/Bedrest (0) / Tongkat/Walker (15) / Paut Perabot (30)',
-        [['Tiada / Bedrest (0)', 0], ['Tongkat / Crutches (15)', 15], ['Perabot / Kerusi (30)', 30]]],
-      ['Terapi Intravena / Heparin Lock', 'Tiada (0) / Ada IV Line (20)',
-        [['Tidak (0)', 0], ['Ya (20)', 20]]],
-      ['Gaya Berjalan / Berpindah (Gait / Transferring)', 'Normal (0) / Lemah (10) / Terganggu (20)',
-        [['Normal / Immobile (0)', 0], ['Lemah / Weak (10)', 10], ['Terganggu / Impaired (20)', 20]]],
-      ['Status Mental (Mental Status)', 'Tahu keupayaan diri (0) / Lupa batasan/Konfius (15)',
-        [['Sedar had kemampuan (0)', 0], ['Mengabaikan had (15)', 15]]]
-    ];
-
-    function renderMorseFallScale(p) {
-      const cell = 'p-2 border-r border-slate-300';
-      const rows = MORSE_ITEMS.map(([item, criteria, options], i) => `
-        <tr>
-          <td class="${cell} text-center font-bold">${i + 1}</td>
-          <td class="${cell} font-medium">${item}</td>
-          <td class="${cell}">${criteria}</td>
-          <td class="${cell} text-center font-mono font-bold" id="mfs_score_${i}">0</td>
-          <td class="p-2 text-center">
-            <select onchange="updateMfsTotal()" class="mfs-select text-xs p-1 border rounded" data-score-id="mfs_score_${i}">
-              ${options.map(([text, val]) => `<option value="${val}">${text}</option>`).join('')}
-            </select>
-          </td>
-        </tr>`).join('');
-
-      return `
-        <div>
-          ${standardHeader('MORSE FALL SCALE (PENILAIAN RISIKO JATUH)', 'HPD/NUR/MFS-04', p)}
-          <div class="border border-slate-400 rounded-lg overflow-hidden text-xs">
-            <table class="w-full text-left border-collapse">
-              <thead class="bg-slate-200 font-bold border-b border-slate-400">
-                <tr>
-                  <th class="p-2.5 w-12 border-r border-slate-300 text-center">No</th>
-                  <th class="p-2.5 border-r border-slate-300">Faktor Risiko / Item Penilaian</th>
-                  <th class="p-2.5 w-44 border-r border-slate-300">Kriteria Penilaian</th>
-                  <th class="p-2.5 w-24 border-r border-slate-300 text-center">Skor</th>
-                  <th class="p-2.5 w-24 text-center">Pilihan</th>
-                </tr>
-              </thead>
-              <tbody class="divide-y divide-slate-300">${rows}</tbody>
-              <tfoot class="bg-slate-100 font-bold border-t-2 border-slate-400">
-                <tr>
-                  <td colspan="3" class="p-3 text-right text-sm">JUMLAH KESELURUHAN SKOR:</td>
-                  <td class="p-3 text-center text-base text-emerald-700 font-mono" id="mfsTotalScore">0</td>
-                  <td class="p-3 text-center"><span id="mfsRiskCategory"></span></td>
-                </tr>
-              </tfoot>
-            </table>
-          </div>
-
-          <div class="mt-4 p-3 bg-slate-50 border border-slate-300 rounded-lg text-xs space-y-1">
-            <p class="font-bold text-slate-700">Panduan Klasifikasi Skor Morse Fall:</p>
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-[11px]">
-              <div class="p-2 rounded bg-emerald-50 text-emerald-800 border border-emerald-200"><strong>0 - 24 : Risiko Rendah</strong> (Standard nursing care)</div>
-              <div class="p-2 rounded bg-amber-50 text-amber-800 border border-amber-200"><strong>25 - 44 : Risiko Sederhana</strong> (Standard fall prevention)</div>
-              <div class="p-2 rounded bg-rose-50 text-rose-800 border border-rose-200"><strong>≥ 45 : Risiko Tinggi</strong> (High risk fall protocol & yellow tag)</div>
-            </div>
-          </div>
-        </div>`;
-    }
-
-    function updateMfsTotal() {
-      let total = 0;
-      document.querySelectorAll('.mfs-select').forEach(sel => {
-        const val = parseInt(sel.value, 10) || 0;
-        $(sel.dataset.scoreId).innerText = val;
-        total += val;
-      });
-      $('mfsTotalScore').innerText = total;
-
-      const [tone, text] = total >= 45 ? ['rose', 'Risiko Tinggi (High Risk)']
-        : total >= 25 ? ['amber', 'Risiko Sederhana (Moderate Risk)']
-          : ['emerald', 'Risiko Rendah (Low Risk)'];
-      const badge = $('mfsRiskCategory');
-      badge.className = `px-2 py-1 rounded bg-${tone}-100 text-${tone}-800 font-bold text-xs uppercase border border-${tone}-300`;
-      badge.innerText = text;
-    }
-
-    /* ---------- Ward tabs and form list ---------- */
-
-    const formsForWard = ward => WARDS[ward] || Object.keys(FORMS);
-
-    function renderWardTabs() {
-      $('wardTabs').innerHTML = Object.keys(WARDS)
-        .map(w => `<button type="button" class="tab ${w === currentWard ? 'active' : ''}" data-ward="${w}">${w}</button>`).join('');
-    }
-
-    function fillFormOptions() {
-      const keys = formsForWard(currentWard);
-      const keep = keys.includes($('formTypeSelect').value) ? $('formTypeSelect').value : keys[0];
-      $('formTypeSelect').innerHTML = keys
-        .map((k, i) => `<option value="${k}">${i + 1}. ${FORMS[k]}</option>`).join('');
-      $('formTypeSelect').value = keep;
-      $('statForms').innerText = keys.length;
-    }
-
-    /* ---------- Rendering and events ---------- */
-
-    function renderFormView(key, patient) {
-      currentForm = key;
-      $('ribbonFormTitle').innerText = FORMS[key];
-      $('btnRowAdd').classList.toggle('hidden', !(key in ROW_FORMS));
-
-      $('activeFormContent').innerHTML =
-        key === 'surat_masuk_wad' ? renderSuratArahanMasukWard(patient)
-          : key === 'morse_fall_scale' ? renderMorseFallScale(patient)
-            : key in ROW_FORMS ? renderRowForm(key, patient)
-              : renderPlainForm(key, patient);
-
-      if (key === 'morse_fall_scale') updateMfsTotal();
-      lucide.createIcons();
-    }
-
-    async function executeSearchAndPreview() {
-      const query = $('nricInput').value.trim();
-      let patient = searchPatientByNric(query);
-
-      // Not found locally: pull the newest Google Form responses and try again
-      if (!patient && query && await fetchFromGoogleSheet(false)) {
-        patient = searchPatientByNric(query);
-      }
-
-      updatePatientStatusBar(patient, query);
-      renderFormView($('formTypeSelect').value, patient);
-
-      if (query && patient) {
-        showNotification('Patient Found', `Populated data for ${patient['NAMA PESAKIT'] || 'patient'}`);
-      } else if (query) {
-        showNotification('NRIC Not Found', `No matching record found in Google Sheet for ${query}. You can fill form fields manually.`, false);
-      }
-    }
-
-    document.addEventListener('DOMContentLoaded', () => {
-      $('todayLabel').textContent = new Date().toLocaleDateString('en-GB',
-        { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).toUpperCase();
-
-      renderWardTabs();
-      fillFormOptions();
-
-      // Load cached records, then refresh from the live sheet
-      try { patientDatabase = JSON.parse(localStorage.getItem('nursing_hpd_patients')) || []; } catch { patientDatabase = []; }
-      updateRecordCount();
-      setConnection(true, 'Demographic Data');
-      fetchFromGoogleSheet(false);
-
-      updatePatientStatusBar(null, '');
-      renderFormView($('formTypeSelect').value, null);
-
-      $('wardTabs').addEventListener('click', e => {
-        const btn = e.target.closest('[data-ward]');
-        if (!btn) return;
-        currentWard = btn.dataset.ward;
-        renderWardTabs();
-        fillFormOptions();
-        executeSearchAndPreview();
-      });
-
-      $('btnConnectionStatus').addEventListener('click', () => fetchFromGoogleSheet(true));
-      $('btnPreviewForm').addEventListener('click', executeSearchAndPreview);
-      $('formTypeSelect').addEventListener('change', executeSearchAndPreview);
-      $('btnPrintForm').addEventListener('click', () => window.print());
-      $('btnRowAdd').addEventListener('click', addNewTableRow);
-
-      $('nricInput').addEventListener('keypress', e => {
-        if (e.key === 'Enter') { e.preventDefault(); executeSearchAndPreview(); }
-      });
-      $('nricInput').addEventListener('input', e => {
-        e.target.value = sanitizeIC(e.target.value).slice(0, 12);
-        $('btnClearNric').classList.toggle('hidden', !e.target.value);
-      });
-      $('btnClearNric').addEventListener('click', () => {
-        $('nricInput').value = '';
-        $('btnClearNric').classList.add('hidden');
-        executeSearchAndPreview();
-        $('nricInput').focus();
-      });
-
-      lucide.createIcons();
-    });
-  </script>
+  <!-- Print target: filled by core.js, visible only when printing -->
+  <div id="printHost"></div>
+
+  <!-- Core application (Google Sheet integration, routing, preview, print) -->
+  <script src="js/core.js"></script>
+
+  <!-- Folder 1: BORANG URPD & NURSING -->
+  <script src="js/forms/urpd-01-temperature-chart.js"></script>
+  <script src="js/forms/urpd-02-observation-chart-hpd.js"></script>
+  <script src="js/forms/urpd-03-fluid-regime-chart.js"></script>
+  <script src="js/forms/urpd-04-urpd-form.js"></script>
+  <script src="js/forms/urpd-05-phlebitis-chart.js"></script>
+
+  <!-- Folder 2: BORANG WAD CEMPAKA -->
+  <script src="js/forms/cempaka-01-blood-transfusion-consent.js"></script>
+  <script src="js/forms/cempaka-02-crrt-sledd-prescription.js"></script>
+  <script src="js/forms/cempaka-03-haemodialysis-sledd-request.js"></script>
+  <script src="js/forms/cempaka-04-senarai-barang-pesakit.js"></script>
+  <script src="js/forms/cempaka-05-echocardiography.js"></script>
+
+  <!-- Folder 3: BORANG WAD AKASIA -->
+  <script src="js/forms/akasia-01-patient-outcome-adverse-event.js"></script>
+  <script src="js/forms/akasia-02-transfusion-reaction-investigation.js"></script>
+  <script src="js/forms/akasia-03-mdro-surveillance.js"></script>
+  <script src="js/forms/akasia-04-transfusion-adverse-event-report.js"></script>
+  <script src="js/forms/akasia-05-photography-consent.js"></script>
+
+  <!-- Start the app after all forms have registered -->
+  <script src="js/app-start.js"></script>
 </body>
 
 </html>
