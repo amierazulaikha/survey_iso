@@ -72,11 +72,11 @@
           </div>
 
           <!-- Pointer lines matching anatomical regions -->
-          <svg class="gs-lines" viewBox="0 0 175 94" preserveAspectRatio="none" aria-hidden="true">
-            <line x1="56" y1="20" x2="72" y2="23" />
-            <line x1="48" y1="62" x2="62" y2="66" />
-            <line x1="115" y1="49" x2="124" y2="45" />
-            <line x1="99" y1="65" x2="114" y2="74" />
+          <svg class="gs-lines" viewBox="0 0 183 92" preserveAspectRatio="none" aria-hidden="true">
+            <line x1="55" y1="16" x2="84" y2="24" />
+            <line x1="55" y1="54" x2="74" y2="58" />
+            <line x1="114" y1="42" x2="128" y2="40" />
+            <line x1="97" y1="59" x2="128" y2="67" />
           </svg>
 
           <div class="gs-lbl gs-oes">

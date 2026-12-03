@@ -64,4 +64,11 @@
     name: 'OBSERVATION CHART HPD', icon: 'activity',
     code: 'HPD/UKJ/CPP-01(2) ver2015', orient: 'portrait', render
   });
+
+  NFHPD.register({
+    id: 'akasia-observation-chart-hpd', folder: 'akasia', order: 13,
+    name: 'OBSERVATION CHART HPD', icon: 'activity',
+    code: 'HPD/UKJ/CPP-01(2) ver2015', orient: 'portrait', render
+  });
+
 })();

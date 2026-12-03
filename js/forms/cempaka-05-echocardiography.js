@@ -98,4 +98,11 @@
     name: 'ECHOCARDIOGRAPHY – OUTPATIENT', icon: 'heart-pulse',
     code: 'HPD/KP/ECHO007/2018', orient: 'portrait', render: () => page1() + page2()
   });
+
+  NFHPD.register({
+    id: 'akasia-echocardiography', folder: 'akasia', order: 15,
+    name: 'ECHOCARDIOGRAPHY – OUTPATIENT', icon: 'heart-pulse',
+    code: 'HPD/KP/ECHO007/2018', orient: 'portrait', render: () => page1() + page2()
+  });
+
 })();

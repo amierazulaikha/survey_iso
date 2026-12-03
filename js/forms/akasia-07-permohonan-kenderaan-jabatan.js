@@ -3,10 +3,10 @@
 (function () {
   const F = NFHPD.F;
 
-  const row = (l1, w1, l2, w2) => `
+  const row = (l1, w1, l2, w2, pt1, pt2) => `
     <div class="flex" style="gap:5mm;margin:1.8mm 0">
-      <div class="ln-row grow" style="margin:0"><span class="ln-l" style="width:${w1 || 20}mm">${l1}</span><span>:</span>${F.in({ c: 'grow' })}</div>
-      <div class="ln-row grow" style="margin:0"><span class="ln-l" style="width:${w2 || 18}mm">${l2}</span><span>:</span>${F.in({ c: 'grow' })}</div>
+      <div class="ln-row grow" style="margin:0"><span class="ln-l" style="width:${w1 || 20}mm">${l1}</span><span>:</span>${F.in({ c: 'grow', pt: pt1 })}</div>
+      <div class="ln-row grow" style="margin:0"><span class="ln-l" style="width:${w2 || 18}mm">${l2}</span><span>:</span>${F.in({ c: 'grow', pt: pt2 })}</div>
     </div>`;
 
   const tripRow = label => `
@@ -38,7 +38,7 @@
         <!-- BUTIRAN PEMOHON -->
         <div style="font-size:9.5pt">
           <div class="b u" style="margin-bottom:2.5mm">BUTIRAN PEMOHON</div>
-          ${row('Nama', 20, 'Unit', 16)}
+          ${row('Nama', 20, 'Unit', 16, 'name', 'ward')}
           ${row('Jawatan', 20, 'No. Tel', 16)}
 
           <div style="margin-top:3.5mm">

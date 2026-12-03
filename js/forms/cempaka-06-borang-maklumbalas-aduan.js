@@ -45,9 +45,9 @@
       <div class="flex start" style="gap:3mm;align-items:stretch">
         <div class="grow" style="border:.3mm solid #222;padding:3mm">
           <div class="u b sm" style="margin-bottom:5mm">MAKLUMAT PERIBADI</div>
-          ${row('NAMA')}
-          ${row('NO K/P')}
-          ${row('ALAMAT')}
+          ${row('NAMA', F.in({ c: 'grow', pt: 'name' }))}
+          ${row('NO K/P', F.in({ c: 'grow', pt: 'ic' }))}
+          ${row('ALAMAT', F.in({ c: 'grow', pt: 'addr' }))}
           ${row('')}
           ${row('NO TEL')}
           ${row('e-MAIL (JIKA ADA)')}

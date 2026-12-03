@@ -92,4 +92,11 @@
     name: '4 HOURLY OBSERVATION CHART FOR PHLEBITIS', icon: 'syringe',
     code: 'BKJ-BOR-PPK-QAP 1', orient: 'portrait', render: () => page1() + page2()
   });
+
+  NFHPD.register({
+    id: 'akasia-phlebitis-chart', folder: 'akasia', order: 12,
+    name: '4 HOURLY OBSERVATION CHART FOR PHLEBITIS', icon: 'syringe',
+    code: 'BKJ-BOR-PPK-QAP 1', orient: 'portrait', render: () => page1() + page2()
+  });
+
 })();

@@ -51,9 +51,15 @@
       </div>
 
       <div class="stats">
-        <div class="stat"><i data-lucide="users"></i><div><b id="statRecords">0</b><span>Patient records</span></div></div>
-        <div class="stat"><i data-lucide="file-text"></i><div><b id="statForms">0</b><span>Forms available</span></div></div>
-        <div class="stat"><i data-lucide="clock"></i><div><b id="statSync">--:--</b><span>Last synced</span></div></div>
+        <div class="stat"><i data-lucide="users"></i>
+          <div><b id="statRecords">0</b><span>Patient records</span></div>
+        </div>
+        <div class="stat"><i data-lucide="file-text"></i>
+          <div><b id="statForms">0</b><span>Forms available</span></div>
+        </div>
+        <div class="stat"><i data-lucide="clock"></i>
+          <div><b id="statSync">--:--</b><span>Last synced</span></div>
+        </div>
       </div>
 
       <div id="folderGrid" class="folder-grid"></div>
@@ -61,8 +67,9 @@
 
     <!-- ===== VIEW 2: Forms in a folder ===== -->
     <section id="viewFolder" class="view hidden">
-      <nav class="crumbs"><a href="#/">All folders</a><i data-lucide="chevron-right"></i><span id="folderCrumb"></span></nav>
-          
+      <nav class="crumbs"><a href="#/">All folders</a><i data-lucide="chevron-right"></i><span id="folderCrumb"></span>
+      </nav>
+
       <div class="intro">
         <h2 id="folderTitle"></h2>
         <p id="folderCount"></p>
@@ -73,13 +80,8 @@
         <div class="form-search-input">
           <i data-lucide="search"></i>
 
-          <input
-            type="search"
-            id="formSearchInput"
-            placeholder="Search form name, code or description..."
-            autocomplete="off"
-            aria-label="Search forms in this folder"
-          >
+          <input type="search" id="formSearchInput" placeholder="Search form name, code or description..."
+            autocomplete="off" aria-label="Search forms in this folder">
 
         </div>
 
@@ -98,15 +100,18 @@
     <!-- ===== VIEW 3: Form editor ===== -->
     <section id="viewEditor" class="view hidden">
       <div class="toolbar no-print">
-        <button id="btnBackFolder" type="button" class="btn btn-ghost"><i data-lucide="arrow-left"></i><span>Back to folder</span></button>
+        <button id="btnBackFolder" type="button" class="btn btn-ghost"><i data-lucide="arrow-left"></i><span>Back to
+            folder</span></button>
         <div class="tb-title">
           <span id="edFolder" class="tb-eyebrow"></span>
           <h2 id="edTitle"></h2>
           <span id="edCode" class="tb-code"></span>
         </div>
         <div class="tb-actions">
-          <button id="btnReset" type="button" class="btn btn-ghost" title="Clear everything you typed in this form"><i data-lucide="rotate-ccw"></i><span>Reset form</span></button>
-          <button id="btnPreview" type="button" class="btn btn-primary"><i data-lucide="eye"></i><span>PREVIEW</span></button>
+          <button id="btnReset" type="button" class="btn btn-ghost" title="Clear everything you typed in this form"><i
+              data-lucide="rotate-ccw"></i><span>Reset form</span></button>
+          <button id="btnPreview" type="button" class="btn btn-primary"><i
+              data-lucide="eye"></i><span>PREVIEW</span></button>
         </div>
       </div>
 
@@ -115,11 +120,13 @@
         <div class="pb-field">
           <label for="nricInput">No. Kad Pengenalan Pesakit (NRIC)</label>
           <div class="pb-input">
-            <input type="text" id="nricInput" maxlength="12" inputmode="numeric" placeholder="e.g. 040921050202 (12 digit)" autocomplete="off">
+            <input type="text" id="nricInput" maxlength="12" inputmode="numeric"
+              placeholder="e.g. 040921050202 (12 digit)" autocomplete="off">
             <button id="btnClearNric" type="button" class="hidden">Clear</button>
           </div>
         </div>
-        <button id="btnSearchPatient" type="button" class="btn btn-outline"><i data-lucide="search"></i><span>Fetch patient details</span></button>
+        <button id="btnSearchPatient" type="button" class="btn btn-outline"><i data-lucide="search"></i><span>Fetch
+            patient details</span></button>
         <div class="pb-status">
           <span id="matchBadge"></span>
           <span id="patientSummaryLine" class="hidden"></span>
@@ -127,31 +134,40 @@
         </div>
       </div>
 
-      <div id="formWrap" class="paper-wrap"><div id="formRoot"></div></div>
+      <div id="formWrap" class="paper-wrap">
+        <div id="formRoot"></div>
+      </div>
     </section>
 
     <!-- ===== VIEW 4: Preview ===== -->
     <section id="viewPreview" class="view hidden">
       <div class="toolbar no-print">
-        <button id="btnBackEdit" type="button" class="btn btn-ghost"><i data-lucide="pencil"></i><span>BACK TO EDIT</span></button>
+        <button id="btnBackEdit" type="button" class="btn btn-ghost"><i data-lucide="pencil"></i><span>BACK TO
+            EDIT</span></button>
         <div class="tb-title">
           <span class="tb-eyebrow">Preview</span>
           <h2 id="pvTitle"></h2>
           <span id="pvOrient" class="tb-code"></span>
         </div>
         <div class="tb-actions">
-          <button id="btnPrint" type="button" class="btn btn-primary"><i data-lucide="printer"></i><span>PRINT</span></button>
-          <button id="btnSavePdf" type="button" class="btn btn-outline"><i data-lucide="file-down"></i><span>SAVE AS PDF</span></button>
+          <button id="btnPrint" type="button" class="btn btn-primary"><i
+              data-lucide="printer"></i><span>PRINT</span></button>
+          <button id="btnSavePdf" type="button" class="btn btn-outline"><i data-lucide="file-down"></i><span>SAVE AS
+              PDF</span></button>
         </div>
       </div>
-      <p class="pv-hint no-print">To save a PDF, click <b>SAVE AS PDF</b> and choose <b>Save as PDF</b> as the destination in your browser's print dialog.</p>
-      <div id="previewWrap" class="paper-wrap"><div id="previewRoot"></div></div>
+      <p class="pv-hint no-print">To save a PDF, click <b>SAVE AS PDF</b> and choose <b>Save as PDF</b> as the
+        destination in your browser's print dialog.</p>
+      <div id="previewWrap" class="paper-wrap">
+        <div id="previewRoot"></div>
+      </div>
     </section>
   </main>
 
   <footer class="footer no-print">
     <div>Hospital Port Dickson • Unit Kejururawatan • Sistem Dokumentasi Bersepadu</div>
-    <div class="footer-note"><i data-lucide="shield-check"></i><span>Draft digital forms — not an approved hospital system until reviewed by HPD</span></div>
+    <div class="footer-note"><i data-lucide="shield-check"></i><span>Draft digital forms — not an approved hospital
+        system until reviewed by HPD</span></div>
   </footer>
 
   <!-- Print target: filled by core.js, visible only when printing -->
@@ -184,13 +200,19 @@
   <script src="js/forms/akasia-06-kebenaran-merakam-gambar-video.js"></script>
   <script src="js/forms/akasia-07-permohonan-kenderaan-jabatan.js"></script>
   <script src="js/forms/akasia-08-gastroscopy.js"></script>
+  <script src="js/forms/akasia-09-laboratory-request-form.js"></script>
+  <script src="js/forms/akasia-10-request-for-myocardial.js"></script>
+  <script src="js/forms/akasia-11-ujian-holter.js"></script>
+  <script src="js/forms/akasia-12-dietetic-care-note.js"></script>
+  <script src="js/forms/akasia-13-keizinan-pesakit.js"></script>
+  <script src="js/forms/akasia-14-testimonial-letter.js"></script>
 
   <!-- Start the app after all forms have registered -->
   <script src="js/app-start.js"></script>
 
   <!-- Form Search -->
   <script src="js/form-search.js"></script>
-  
+@
 </body>
 
 </html>
