@@ -75,4 +75,5 @@
     name: 'BORANG KEIZINAN FOTOGRAFI/MULTIMEDIA', icon: 'camera',
     code: 'PER/PHOTO/2016', orient: 'portrait', render: () => page(TXT.ms) + page(TXT.en)
   });
+  
 })();

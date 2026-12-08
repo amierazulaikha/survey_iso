@@ -331,4 +331,5 @@
         code: 'MKAK-BPU-U01', orient: 'portrait',
         render: () => page1()
     });
+    
 })();

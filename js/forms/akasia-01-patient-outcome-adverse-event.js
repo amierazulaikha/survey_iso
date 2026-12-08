@@ -104,4 +104,5 @@
     name: 'PATIENT OUTCOME FROM THE ADVERSE EVENT', icon: 'file-warning',
     code: 'BTS/HV/3/2016', orient: 'portrait', render: () => page1() + page2()
   });
+  
 })();

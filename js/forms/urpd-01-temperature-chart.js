@@ -154,4 +154,5 @@
     name: 'TEMPERATURE CHART', icon: 'thermometer',
     code: '(Perubatan 86 – Pin. 2/80)', orient: 'landscape', render, init
   });
+  
 })();

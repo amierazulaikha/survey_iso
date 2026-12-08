@@ -121,10 +121,11 @@
 
     NFHPD.register({
         id: 'akasia-borang-keizinan-pesakit',
-        folder: 'akasia', order: 16,
+        folder: 'akasia', order: 13,
         name: 'BORANG KEIZINAN PESAKIT',
         icon: 'file-check',
         code: 'HPD/HDU/CONS-49ver.1/2016', orient: 'portrait',
         render: () => page1()
     });
+
 })();

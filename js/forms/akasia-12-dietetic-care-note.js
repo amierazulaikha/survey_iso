@@ -240,10 +240,11 @@
 
     NFHPD.register({
         id: 'akasia-dietetic-care-notes',
-        folder: 'akasia', order: 14,
+        folder: 'akasia', order: 12,
         name: 'DIETETIC CARE NOTES',
         icon: 'utensils',
         code: 'HPD/UDS/DC/20', orient: 'portrait',
         render: () => page1()
     });
+
 })();

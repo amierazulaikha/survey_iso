@@ -162,10 +162,11 @@
 
     NFHPD.register({
         id: 'akasia-testimonial-letter-of-refusal-of-treatment-procedure',
-        folder: 'akasia', order: 17,
+        folder: 'akasia', order: 14,
         name: 'TESTIMONIAL LETTER OF REFUSAL OF TREATMENT/PROCEDURE',
         icon: 'file-x',
         code: 'PER/REFUSE/2016', orient: 'portrait',
         render: () => page1()
     });
+    
 })();

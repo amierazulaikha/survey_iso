@@ -77,4 +77,5 @@
     name: 'REQUEST FORM FOR TRANSFUSION REACTION INVESTIGATION', icon: 'test-tube',
     code: 'BTS/TR/2/2016', orient: 'portrait', render: () => page1() + page2()
   });
+  
 })();

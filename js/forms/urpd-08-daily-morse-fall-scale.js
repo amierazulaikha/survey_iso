@@ -212,4 +212,5 @@
     name: 'DAILY MORSE FALL SCALE ASSESSMENT CHART', icon: 'shield-alert',
     code: 'BKJ-BOR-PPK-Fall 2 (Pind. 4/2020)', orient: 'portrait', render
   });
+  
 })();

@@ -115,11 +115,9 @@
   }
 
   NFHPD.register({
-    id: 'akasia-gastroscopy',
-    folder: 'akasia', order: 8,
-    name: 'GASTROSCOPY',
-    icon: 'stethoscope',
-    code: 'HPD/BGS/DB-03)', orient: 'portrait',
+    id: 'akasia-gastroscopy', folder: 'akasia', order: 8,
+    name: 'GASTROSCOPY', icon: 'stethoscope', code: 'HPD/BGS/DB-03)', orient: 'portrait',
     render: () => page1()
   });
+
 })();

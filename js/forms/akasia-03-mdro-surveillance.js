@@ -110,4 +110,5 @@
     name: 'MDRO SURVEILLANCE FORM', icon: 'bug',
     code: 'MDRO/MOH/2022/1', orient: 'portrait', render: () => page1() + page2() + page3()
   });
+  
 })();

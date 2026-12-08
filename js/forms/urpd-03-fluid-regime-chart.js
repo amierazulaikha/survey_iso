@@ -35,4 +35,5 @@
     name: 'FLUID REGIME CHART', icon: 'droplets',
     code: 'HPDFRC/SQ-18', orient: 'portrait', render
   });
+  
 })();

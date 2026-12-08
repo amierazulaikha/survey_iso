@@ -187,4 +187,5 @@
     name: 'PLAN DISCAJ PESAKIT WAD MEDICAL ( MULTILDISPLIN )', icon: 'file-text',
     code: 'HPD/PDP/URPD-06', orient: 'portrait', render
   });
+  
 })();

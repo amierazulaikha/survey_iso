@@ -114,4 +114,5 @@
     name: 'PEMBERITAHUAN KES TENAT (INFORM DIL / DNR)', icon: 'alert-circle',
     code: 'HPD/URPD/DIL63/2025', orient: 'portrait', render
   });
+  
 })();
