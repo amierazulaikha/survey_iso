@@ -141,6 +141,7 @@
       if (showToast) showNotification('Google Sheet Synced', `Updated with ${records.length} records.`);
 
       if (state.form && $('nricInput').value.trim()) applyPatientToForm(false);
+      if ($('viewPatients') && !$('viewPatients').classList.contains('hidden')) renderPatients();
       return true;
     } catch (err) {
       console.warn('Google Sheet fetch error:', err);
@@ -298,7 +299,7 @@
      =================================================================== */
 
   const state = { form: null };
-  const VIEWS = ['viewHome', 'viewFolder', 'viewEditor', 'viewPreview'];
+  const VIEWS = ['viewHome', 'viewFolder', 'viewPatients', 'viewEditor', 'viewPreview'];
 
   function showView(id) {
     VIEWS.forEach(v => $(v).classList.toggle('hidden', v !== id));
@@ -337,6 +338,23 @@
     refreshIcons();
   }
 
+  function renderAllForms() {
+    const list = NFHPD.folders.flatMap(fl => formsIn(fl.id));
+    $('folderCrumb').textContent = 'All Forms';
+    $('folderTitle').textContent = 'All Forms';
+    $('folderCount').textContent = `${list.length} forms available`;
+    $('formGrid').innerHTML = list.map((f, i) => `
+      <a class="form-card" href="#/form/${f.id}">
+        <span class="form-ico"><i data-lucide="${f.icon || 'file-text'}"></i></span>
+        <span class="form-num">${i + 1}</span>
+        <span class="form-name">${f.name}</span>
+        <span class="form-meta">${folderById(f.folder).name} • ${f.code ? f.code + ' • ' : ''}A4 ${f.orient === 'landscape' ? 'landscape' : 'portrait'}</span>
+        <i class="form-arrow" data-lucide="chevron-right"></i>
+      </a>`).join('');
+    showView('viewFolder');
+    refreshIcons();
+  }
+
   function openForm(id) {
     const def = formById(id);
     state.form = def;
@@ -359,9 +377,33 @@
     renumber($('formRoot'));
   }
 
+  function renderPatients() {
+    const q = ($('patientSearchInput') ? $('patientSearchInput').value : '').trim().toLowerCase();
+    const esc = NFHPD.F.esc;
+    const list = patientDatabase.map(patientFields).filter(f =>
+      !q || [f.name, f.ic, f.mrn, f.ward, f.bed, f.diag].some(v => (v || '').toLowerCase().includes(q))
+    );
+    $('patientListCount').textContent = `${list.length} of ${patientDatabase.length} patient records`;
+    $('patientTableBody').innerHTML = list.length
+      ? list.map((f, i) => `<tr>
+          <td class="c">${i + 1}</td>
+          <td><b>${esc(f.name) || '—'}</b></td>
+          <td class="mono">${esc(f.ic) || '—'}</td>
+          <td class="mono">${esc(f.mrn) || '—'}</td>
+          <td>${esc(f.ward) || '—'}${f.bed ? ' / ' + esc(f.bed) : ''}</td>
+          <td>${esc(f.age) ? esc(f.age) + ' thn' : '—'}${f.sex ? ' • ' + esc(f.sex) : ''}</td>
+          <td>${esc(f.diag) || '—'}</td>
+        </tr>`).join('')
+      : `<tr><td colspan="7" class="pt-empty">${patientDatabase.length ? 'No matching patient records found.' : 'No patient records loaded yet. Click Sync sheet to load.'}</td></tr>`;
+    showView('viewPatients');
+    refreshIcons();
+  }
+
   function route() {
     const [a, b] = location.hash.replace(/^#\/?/, '').split('/');
     if (a === 'folder' && folderById(b)) renderFolder(b);
+    else if (a === 'all') renderAllForms();
+    else if (a === 'patients') renderPatients();
     else if (a === 'form' && formById(b)) openForm(b);
     else { state.form = null; renderHome(); }
   }
@@ -643,6 +685,7 @@
     fetchFromGoogleSheet(false);
 
     $('btnConnectionStatus').addEventListener('click', () => fetchFromGoogleSheet(true));
+    if ($('patientSearchInput')) $('patientSearchInput').addEventListener('input', renderPatients);
     $('btnSearchPatient').addEventListener('click', executeSearch);
     $('btnBackFolder').addEventListener('click', () => { location.hash = '#/folder/' + state.form.folder; });
     $('btnPreview').addEventListener('click', showPreview);

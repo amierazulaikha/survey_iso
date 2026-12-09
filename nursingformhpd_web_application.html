@@ -12,23 +12,43 @@
 
 <body>
 
+  <!-- ===== Utility strip ===== -->
+  <div class="util-bar no-print">
+    <div class="util-inner">
+      <div class="util-left">
+        <span><i data-lucide="calendar"></i><span id="liveDate">Wednesday, 9 December 2026</span></span>
+        <span><i data-lucide="map-pin"></i><span>Hospital Port Dickson, Negeri Sembilan</span></span>
+      </div>
+      <div class="util-right">
+        <span class="util-dot"></span>
+        <span>Demographic Data Synced: <b id="statSync">--:--</b></span>
+      </div>
+    </div>
+  </div>
+
   <!-- ===== Top bar ===== -->
   <header class="topbar no-print">
     <div class="topbar-inner">
       <a href="#/" class="brand" title="Back to folders">
-        <span class="logo-tile"><i data-lucide="cross"></i></span>
-        <span>
-          <span class="brand-name">NursingForm<b>HPD</b> <em>v2.0</em></span>
-          <span class="brand-sub">Hospital Port Dickson • Clinical Nursing Documentation</span>
-        </span>
+        <img src="assets/hpd-logo.png" alt="HPD" class="brand-logo">
+        <span class="brand-title">NursingFormHPD <em>v2.0</em></span>
       </a>
 
-      <button id="btnConnectionStatus" type="button" class="conn-btn"
-        title="Click to refresh latest records from Google Sheet">
-        <span id="connIndicatorDot" class="dot"></span>
-        <i id="connRefreshIcon" data-lucide="refresh-cw"></i>
-        <span id="connStatusText">Demographic Data</span>
-      </button>
+      <div class="top-actions">
+        <div class="top-search">
+          <i data-lucide="search"></i>
+          <input type="search" id="globalFormSearch" placeholder="Search forms" autocomplete="off"
+            aria-label="Search forms">
+          <div id="globalSearchMenu" class="top-search-menu hidden"></div>
+        </div>
+
+        <button id="btnConnectionStatus" type="button" class="conn-btn"
+          title="Click to refresh latest records from Google Sheet">
+          <span id="connIndicatorDot" class="dot"></span>
+          <i id="connRefreshIcon" data-lucide="refresh-cw"></i>
+          <span id="connStatusText">Demographic Data</span>
+        </button>
+      </div>
     </div>
   </header>
 
@@ -45,29 +65,174 @@
 
     <!-- ===== VIEW 1: Folders ===== -->
     <section id="viewHome" class="view">
-      <div class="intro">
-        <h2>Nursing Forms</h2>
-        <p>Select a folder, choose a form, fill it in, then preview and print or save as PDF.</p>
+      <div class="hero-split">
+        <div class="hero-left">
+          <span class="hero-pill"><i data-lucide="sparkles"></i>CLINICAL PORTAL • HOSPITAL PORT DICKSON</span>
+          <h1>Nursing Forms<br><span>System HPD</span></h1>
+          <p class="hero-sub">Digital Nursing Documentation</p>
+          <p class="hero-desc">Select a ward folder, fill in clinical forms with quick patient lookup, then preview and
+            print or save as PDF.</p>
+
+          <div class="hero-btns">
+            <button type="button" class="btn-hero-primary"
+              onclick="document.getElementById('homeCards').scrollIntoView({ behavior: 'smooth' })">
+              <span>Start Filling Form</span>
+              <i data-lucide="arrow-right"></i>
+            </button>
+            <a href="#/all" class="btn-hero-outline">
+              <span>View All <b id="heroAllCount">0</b> Forms</span>
+            </a>
+          </div>
+
+          <div class="hero-stats">
+            <div class="hero-stat-pill">
+              <i data-lucide="file-text"></i>
+              <span><b id="statForms">0</b> Forms Available</span>
+            </div>
+            <div class="hero-stat-pill">
+              <i data-lucide="users"></i>
+              <span><b id="statRecords">0</b> Patient Records</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-right" aria-hidden="true">
+          <svg class="iso-clinic" viewBox="0 0 460 360" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="isoFloor" x1="60" y1="180" x2="400" y2="330" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#e0edff" />
+                <stop offset="1" stop-color="#f3f8ff" />
+              </linearGradient>
+              <linearGradient id="bldgFront" x1="160" y1="120" x2="260" y2="250" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#ffffff" />
+                <stop offset="1" stop-color="#dbeafe" />
+              </linearGradient>
+              <linearGradient id="bldgSide" x1="250" y1="120" x2="320" y2="240" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#bfdbfe" />
+                <stop offset="1" stop-color="#93c5fd" />
+              </linearGradient>
+            </defs>
+
+            <!-- Soft ambient rings -->
+            <circle cx="235" cy="175" r="138" stroke="#dbeafe" stroke-width="1.5" stroke-dasharray="6 6" />
+            <circle cx="235" cy="175" r="102" fill="#eff6ff" opacity="0.7" />
+
+            <!-- Isometric base platform -->
+            <polygon points="230,295 85,220 230,145 375,220" fill="url(#isoFloor)" stroke="#bfdbfe"
+              stroke-width="1.5" />
+            <polygon points="85,220 230,295 230,308 85,233" fill="#cbd5e1" opacity="0.45" />
+            <polygon points="375,220 230,295 230,308 375,233" fill="#94a3b8" opacity="0.35" />
+
+            <!-- Left wing -->
+            <polygon points="135,175 185,149 185,210 135,236" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.2" />
+            <polygon points="185,149 218,166 218,227 185,210" fill="#cbd5e1" stroke="#94a3b8" stroke-width="1.2" />
+            <polygon points="135,175 185,149 218,166 168,192" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.2" />
+            <polygon points="145,184 157,178 157,190 145,196" fill="#60a5fa" />
+            <polygon points="164,174 176,168 176,180 164,186" fill="#60a5fa" />
+            <polygon points="145,204 157,198 157,210 145,216" fill="#60a5fa" />
+            <polygon points="164,194 176,188 176,200 164,206" fill="#60a5fa" />
+
+            <!-- Main center hospital tower -->
+            <polygon points="180,125 235,96 290,125 235,154" fill="#ffffff" stroke="#64748b" stroke-width="1.4" />
+            <polygon points="180,125 235,154 235,252 180,223" fill="url(#bldgFront)" stroke="#64748b"
+              stroke-width="1.4" />
+            <polygon points="235,154 290,125 290,223 235,252" fill="url(#bldgSide)" stroke="#64748b"
+              stroke-width="1.4" />
+
+            <!-- Hospital cross badge on front -->
+            <circle cx="208" cy="156" r="14" fill="#ffffff" stroke="#2563eb" stroke-width="1.8" />
+            <rect x="205.5" y="148" width="5" height="16" rx="1.5" fill="#2563eb" />
+            <rect x="200" y="153.5" width="16" height="5" rx="1.5" fill="#2563eb" />
+
+            <!-- Right tower windows -->
+            <polygon points="246,162 258,156 258,169 246,175" fill="#2563eb" opacity="0.85" />
+            <polygon points="267,151 279,145 279,158 267,164" fill="#2563eb" opacity="0.85" />
+            <polygon points="246,183 258,177 258,190 246,196" fill="#2563eb" opacity="0.85" />
+            <polygon points="267,172 279,166 279,179 267,185" fill="#2563eb" opacity="0.85" />
+            <polygon points="246,204 258,198 258,211 246,217" fill="#2563eb" opacity="0.85" />
+            <polygon points="267,193 279,187 279,200 267,206" fill="#2563eb" opacity="0.85" />
+
+            <!-- Entrance canopy -->
+            <polygon points="184,218 220,200 238,209 202,227" fill="#eff6ff" stroke="#2563eb" stroke-width="1.3" />
+            <line x1="202" y1="227" x2="202" y2="246" stroke="#64748b" stroke-width="2" />
+            <line x1="234" y1="211" x2="234" y2="232" stroke="#64748b" stroke-width="2" />
+
+            <!-- Right wing -->
+            <polygon points="274,170 315,149 348,166 307,187" fill="#f8fafc" stroke="#64748b" stroke-width="1.2" />
+            <polygon points="274,170 307,187 307,238 274,221" fill="#ffffff" stroke="#64748b" stroke-width="1.2" />
+            <polygon points="307,187 348,166 348,217 307,238" fill="#cbd5e1" stroke="#64748b" stroke-width="1.2" />
+            <polygon points="316,195 338,184 338,195 316,206" fill="#3b82f6" opacity="0.8" />
+            <polygon points="316,212 338,201 338,212 316,223" fill="#3b82f6" opacity="0.8" />
+
+            <!-- Floating clinical badges -->
+            <g transform="translate(88, 72)">
+              <circle cx="24" cy="24" r="22" fill="#ffffff" stroke="#bfdbfe" stroke-width="1.5" />
+              <path d="M16 14v7a8 8 0 0 0 16 0v-7M24 29v4a4 4 0 0 0 8 0v-2" stroke="#2563eb" stroke-width="2.2"
+                stroke-linecap="round" />
+              <circle cx="32" cy="29" r="2.5" fill="#0ea5e9" />
+            </g>
+
+            <g transform="translate(182, 40)">
+              <circle cx="20" cy="20" r="18" fill="#e0f2fe" stroke="#7dd3fc" stroke-width="1.4" />
+              <path d="M11 20h4l2.5-5 4 10 2.5-5h5" stroke="#0284c7" stroke-width="2.2" stroke-linecap="round"
+                stroke-linejoin="round" />
+            </g>
+
+            <g transform="translate(274, 48)">
+              <circle cx="20" cy="20" r="18" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.4" />
+              <path d="M20 11l8 3.5v5c0 5-3.4 8.7-8 10-4.6-1.3-8-5-8-10v-5L20 11z" fill="#3b82f6" opacity="0.2"
+                stroke="#2563eb" stroke-width="1.8" />
+              <path d="M16.5 20l2.3 2.3 4.7-4.7" stroke="#1d4ed8" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round" />
+            </g>
+
+            <g transform="translate(328, 78)">
+              <rect x="0" y="0" width="54" height="66" rx="8" fill="#ffffff" stroke="#93c5fd" stroke-width="1.5" />
+              <rect x="10" y="12" width="18" height="4" rx="2" fill="#2563eb" />
+              <rect x="10" y="22" width="34" height="3" rx="1.5" fill="#cbd5e1" />
+              <rect x="10" y="30" width="28" height="3" rx="1.5" fill="#cbd5e1" />
+              <rect x="10" y="38" width="34" height="3" rx="1.5" fill="#cbd5e1" />
+              <path d="M10 52h8l3-5 4 9 3-4h16" stroke="#3b82f6" stroke-width="1.8" stroke-linecap="round"
+                stroke-linejoin="round" />
+            </g>
+
+            <g transform="translate(362, 168)">
+              <rect x="0" y="0" width="44" height="44" rx="8" fill="#ffffff" stroke="#bfdbfe" stroke-width="1.5" />
+              <rect x="0" y="0" width="44" height="12" rx="6" fill="#2563eb" />
+              <rect x="8" y="19" width="7" height="6" rx="1.5" fill="#93c5fd" />
+              <rect x="18.5" y="19" width="7" height="6" rx="1.5" fill="#93c5fd" />
+              <rect x="29" y="19" width="7" height="6" rx="1.5" fill="#2563eb" />
+              <rect x="8" y="29" width="7" height="6" rx="1.5" fill="#dbeafe" />
+              <rect x="18.5" y="29" width="7" height="6" rx="1.5" fill="#dbeafe" />
+            </g>
+
+            <g transform="translate(68, 148)">
+              <circle cx="15" cy="15" r="13" fill="#2563eb" />
+              <path d="M10 15.5l3.2 3.2 6.8-6.8" stroke="#fff" stroke-width="2.2" stroke-linecap="round"
+                stroke-linejoin="round" />
+            </g>
+
+            <circle cx="384" cy="242" r="10" fill="#60a5fa" opacity="0.6" />
+            <circle cx="96" cy="272" r="7" fill="#3b82f6" opacity="0.55" />
+            <circle cx="326" cy="306" r="11" fill="#3b82f6" opacity="0.45" />
+          </svg>
+        </div>
       </div>
 
-      <div class="stats">
-        <div class="stat"><i data-lucide="users"></i>
-          <div><b id="statRecords">0</b><span>Patient records</span></div>
-        </div>
-        <div class="stat"><i data-lucide="file-text"></i>
-          <div><b id="statForms">0</b><span>Forms available</span></div>
-        </div>
-        <div class="stat"><i data-lucide="clock"></i>
-          <div><b id="statSync">--:--</b><span>Last synced</span></div>
-        </div>
+      <div id="homeCards" class="home-cards">
+        <div id="folderGrid" class="folder-grid-inline"></div>
+        <a href="#/patients" class="folder-card record-card">
+          <span class="folder-ico sky"><i data-lucide="database"></i></span>
+          <span class="folder-name">REKOD PESAKIT</span>
+          <span class="folder-count"><span id="cardRecordCount">0</span> patient records</span>
+          <span class="folder-go">View patients <i data-lucide="arrow-right"></i></span>
+        </a>
       </div>
-
-      <div id="folderGrid" class="folder-grid"></div>
     </section>
 
     <!-- ===== VIEW 2: Forms in a folder ===== -->
     <section id="viewFolder" class="view hidden">
-      <nav class="crumbs"><a href="#/">All folders</a><i data-lucide="chevron-right"></i><span id="folderCrumb"></span>
+      <nav class="crumbs"><a href="#/">All Folders</a><i data-lucide="chevron-right"></i><span id="folderCrumb"></span>
       </nav>
 
       <div class="intro">
@@ -95,6 +260,47 @@
         <span>No forms found. Try another search.</span>
       </p>
 
+    </section>
+
+    <!-- ===== VIEW 2B: Patient records list ===== -->
+    <section id="viewPatients" class="view hidden">
+      <nav class="crumbs"><a href="#/">All Folders</a><i data-lucide="chevron-right"></i><span>Rekod Pesakit</span>
+      </nav>
+
+      <div class="pt-head">
+        <div class="intro">
+          <h2>Rekod Pesakit</h2>
+          <p id="patientListCount">0 patient records</p>
+        </div>
+        <button type="button" class="btn btn-outline" onclick="document.getElementById('btnConnectionStatus').click()">
+          <i data-lucide="refresh-cw"></i><span>Sync sheet</span>
+        </button>
+      </div>
+
+      <div class="form-search no-print">
+        <div class="form-search-input">
+          <i data-lucide="search"></i>
+          <input type="search" id="patientSearchInput" placeholder="Search name, NRIC, MRN, ward or diagnosis..."
+            autocomplete="off">
+        </div>
+      </div>
+
+      <div class="pt-table-wrap">
+        <table class="pt-table">
+          <thead>
+            <tr>
+              <th style="width:48px">#</th>
+              <th>Nama Pesakit</th>
+              <th>No. KP (NRIC)</th>
+              <th>MRN</th>
+              <th>Wad / Katil</th>
+              <th>Umur / Jantina</th>
+              <th>Diagnosis</th>
+            </tr>
+          </thead>
+          <tbody id="patientTableBody"></tbody>
+        </table>
+      </div>
     </section>
 
     <!-- ===== VIEW 3: Form editor ===== -->
@@ -205,7 +411,7 @@
   <script src="js/forms/cempaka-16-plan-discaj-pesakit.js"></script>
   <script src="js/forms/cempaka-17-carta-pemerhatian-pesakit.js"></script>
   <script src="js/forms/cempaka-18-phlebitis-chart.js"></script>
-  <script src="js/forms/cempaka-19-blood-transfusion-consent-en.js"></script>  
+  <script src="js/forms/cempaka-19-blood-transfusion-consent-en.js"></script>
 
   <!-- Folder 3: BORANG WAD AKASIA -->
   <script src="js/forms/akasia-01-patient-outcome-adverse-event.js"></script>
@@ -246,7 +452,59 @@
 
   <!-- Form Search -->
   <script src="js/form-search.js"></script>
-@
+
+  <!-- Live date, hero counts & quick Cari Borang search -->
+  <script>
+    (function () {
+      var days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+      var months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+      var d = new Date();
+      var dateEl = document.getElementById('liveDate');
+      if (dateEl) dateEl.textContent = days[d.getDay()] + ', ' + d.getDate() + ' ' + months[d.getMonth()] + ' ' + d.getFullYear();
+
+      function syncCounts() {
+        var sf = document.getElementById('statForms');
+        var hc = document.getElementById('heroAllCount');
+        if (sf && hc) hc.textContent = sf.textContent;
+        var sr = document.getElementById('statRecords');
+        var cr = document.getElementById('cardRecordCount');
+        if (sr && cr) cr.textContent = sr.textContent;
+      }
+      var sfEl = document.getElementById('statForms');
+      var srEl = document.getElementById('statRecords');
+      if (sfEl) new MutationObserver(syncCounts).observe(sfEl, { childList: true, characterData: true, subtree: true });
+      if (srEl) new MutationObserver(syncCounts).observe(srEl, { childList: true, characterData: true, subtree: true });
+      syncCounts();
+
+      var input = document.getElementById('globalFormSearch');
+      var folderSearch = document.getElementById('formSearchInput');
+      if (!input) return;
+
+      function triggerSearch() {
+        var val = input.value;
+        if (location.hash !== '#/all') {
+          location.hash = '#/all';
+        }
+        setTimeout(function () {
+          if (folderSearch) {
+            folderSearch.value = val;
+            folderSearch.dispatchEvent(new Event('input', { bubbles: true }));
+          }
+        }, 0);
+      }
+
+      input.addEventListener('focus', triggerSearch);
+      input.addEventListener('input', triggerSearch);
+      input.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          triggerSearch();
+          if (folderSearch) folderSearch.focus();
+        }
+      });
+    })();
+  </script>
+
 </body>
 
 </html>
