@@ -86,6 +86,16 @@ body {
 .conn-btn:hover { filter: brightness(1.06); }
 .conn-btn.offline { background: linear-gradient(135deg, #d97706, #f59e0b); box-shadow: 0 8px 18px -8px rgba(217, 119, 6, .55); }
 .conn-btn [data-lucide], .conn-btn svg { width: 14px; height: 14px; color: #fff; }
+
+.demographic-form-btn {
+  display: inline-flex; align-items: center; gap: 7px; padding: 8px 16px; border-radius: 99px;
+  border: 1px solid #cbd5e1; background: #fff; color: var(--ink);
+  font: 700 12.5px 'Plus Jakarta Sans', sans-serif; text-decoration: none; white-space: nowrap;
+  transition: border-color .15s, background .15s, color .15s;
+}
+.demographic-form-btn:hover { border-color: var(--blue-2); background: var(--blue-50); color: var(--blue); }
+.demographic-form-btn [data-lucide], .demographic-form-btn svg { width: 14px; height: 14px; color: var(--blue); }
+
 .dot { display: none; }
 .spin { animation: spin 1s linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }
