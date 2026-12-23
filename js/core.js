@@ -111,9 +111,11 @@
   /* ---------- Sync with Google Sheet ---------- */
 
   function setConnection(online, label) {
-    $('btnConnectionStatus').className = 'conn-btn ' + (online ? 'ok' : 'offline');
-    $('connIndicatorDot').className = 'dot ' + (online ? 'on' : 'off');
-    $('connStatusText').innerText = label;
+    const dot = document.querySelector('.util-dot');
+    if (dot) dot.style.background = online ? '#22c55e' : '#f59e0b';
+    if ($('btnConnectionStatus')) $('btnConnectionStatus').className = 'conn-btn ' + (online ? 'ok' : 'offline');
+    if ($('connIndicatorDot')) $('connIndicatorDot').className = 'dot ' + (online ? 'on' : 'off');
+    if ($('connStatusText')) $('connStatusText').innerText = label;
   }
 
   function updateRecordCount() {
@@ -122,8 +124,8 @@
   }
 
   async function fetchFromGoogleSheet(showToast = true) {
-    $('connStatusText').innerText = 'Syncing...';
-    $('connRefreshIcon').classList.add('spin');
+    if ($('connStatusText')) $('connStatusText').innerText = 'Syncing...';
+    if ($('connRefreshIcon')) $('connRefreshIcon').classList.add('spin');
     try {
       // Timestamp bypasses the browser cache so new form responses appear immediately
       const res = await fetch(`${SHEET_URL}&_ts=${Date.now()}`);
@@ -149,7 +151,7 @@
       if (showToast) showNotification('Sync Failed', 'Could not sync from the live Google Sheet. You can still fill the form manually.', false);
       return false;
     } finally {
-      $('connRefreshIcon').classList.remove('spin');
+      if ($('connRefreshIcon')) $('connRefreshIcon').classList.remove('spin');
     }
   }
 
@@ -326,6 +328,7 @@
     $('folderCrumb').textContent = folder.name;
     $('folderTitle').textContent = folder.name;
     $('folderCount').textContent = `${list.length} forms in this folder`;
+    if ($('folderNotice')) $('folderNotice').classList.toggle('hidden', id !== 'cempaka' && id !== 'akasia');
     $('formGrid').innerHTML = list.map(f => `
       <a class="form-card" href="#/form/${f.id}">
         <span class="form-ico"><i data-lucide="${f.icon || 'file-text'}"></i></span>
@@ -343,6 +346,7 @@
     $('folderCrumb').textContent = 'All Forms';
     $('folderTitle').textContent = 'All Forms';
     $('folderCount').textContent = `${list.length} forms available`;
+    if ($('folderNotice')) $('folderNotice').classList.add('hidden');
     $('formGrid').innerHTML = list.map((f, i) => `
       <a class="form-card" href="#/form/${f.id}">
         <span class="form-ico"><i data-lucide="${f.icon || 'file-text'}"></i></span>
@@ -683,8 +687,11 @@
     setConnection(true, 'Demographic Data');
     updatePatientStatusBar(null, '');
     fetchFromGoogleSheet(false);
+    // Auto-sync demographic records every 60s and when returning to the tab
+    setInterval(() => fetchFromGoogleSheet(false), 60000);
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) fetchFromGoogleSheet(false); });
 
-    $('btnConnectionStatus').addEventListener('click', () => fetchFromGoogleSheet(true));
+    if ($('btnSyncPatients')) $('btnSyncPatients').addEventListener('click', () => fetchFromGoogleSheet(true));
     if ($('patientSearchInput')) $('patientSearchInput').addEventListener('input', renderPatients);
     $('btnSearchPatient').addEventListener('click', executeSearch);
     $('btnBackFolder').addEventListener('click', () => { location.hash = '#/folder/' + state.form.folder; });

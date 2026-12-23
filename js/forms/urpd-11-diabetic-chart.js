@@ -7,7 +7,7 @@
     for (let i = 0; i < 10; i++) {
       rows += `
         <tr>
-          <td style="border:1.2pt solid #000; height:14.5mm; padding:1mm">${F.in({ c: 'fw c' })}</td>
+          <td style="border: 11.2pt solid #000; height:14.5mm; padding:1mm">${F.in({ c: 'fw c' })}</td>
           <td style="border:1.2pt solid #000; height:14.5mm; padding:1mm">${F.in({ c: 'fw c' })}</td>
           <td style="border:1.2pt solid #000; height:14.5mm; padding:1mm">${F.in({ c: 'fw c' })}</td>
           <td style="border:1.2pt solid #000; height:14.5mm; padding:1mm">${F.in({ c: 'fw c' })}</td>
@@ -65,7 +65,7 @@
   }
 
   NFHPD.register({
-    id: 'cempaka-diabetic-chart', folder: 'cempaka', order: 9,
+    id: 'urpd-diabetic-chart', folder: 'urpd', order: 9,
     name: 'DIABETIC CHART', icon: 'activity',
     code: 'HPD/DC1/URPD - 11', orient: 'portrait', render
   });

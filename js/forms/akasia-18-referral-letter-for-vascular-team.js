@@ -154,7 +154,7 @@
   }
 
   NFHPD.register({
-    id: 'akasia-referral-letter-for-vascular-team', folder: 'akasia', order: 28,
+    id: 'akasia-referral-letter-for-vascular-team', folder: 'akasia', order: 18,
     name: 'REFERRAL LETTER FOR VASCULAR TEAM', icon: 'file-text',
     code: 'HPD/KP/RLV45/2022', orient: 'portrait', render
   });

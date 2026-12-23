@@ -141,7 +141,7 @@
   }
 
   NFHPD.register({
-    id: 'cempaka-checklist-patient-at-risk-for-falls', folder: 'cempaka', order: 13,
+    id: 'cempaka-checklist-patient-at-risk-for-falls', folder: 'cempaka', order: 7,
     name: 'CHECK LIST FOR PATIENT AT RISK FOR FALLS', icon: 'check-square',
     code: 'BKI-BOR-PPK-Fall-1(Pind.2/2018)', orient: 'portrait', render
   });

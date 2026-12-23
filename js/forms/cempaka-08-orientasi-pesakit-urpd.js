@@ -439,7 +439,7 @@
   }
 
   NFHPD.register({
-    id: 'cempaka-orientasi-pesakit-urpd', folder: 'cempaka', order: 14,
+    id: 'cempaka-orientasi-pesakit-urpd', folder: 'cempaka', order: 8,
     name: 'ORIENTASI PESAKIT UNIT RAWATAN PESAKIT DALAM', icon: 'clipboard-check',
     code: 'HPD/URPD/COP14/2025', orient: 'portrait', render
   });

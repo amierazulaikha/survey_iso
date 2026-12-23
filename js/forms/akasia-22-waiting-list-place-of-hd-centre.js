@@ -147,7 +147,7 @@
   }
 
   NFHPD.register({
-    id: 'akasia-waiting-list-place-of-hd-centre', folder: 'akasia', order: 32,
+    id: 'akasia-waiting-list-place-of-hd-centre', folder: 'akasia', order: 22,
     name: 'WAITING LIST PLACE OF HD CENTRE', icon: 'list-plus',
     code: 'HPD/KP/WL44/2022', orient: 'portrait', render
   });

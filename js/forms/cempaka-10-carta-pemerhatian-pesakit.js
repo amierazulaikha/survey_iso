@@ -1,4 +1,4 @@
-/* OBSERVATION CHART HPD  -  "CARTA PEMERHATIAN PESAKIT"   HPD/UKJ/CPP-01(2) ver2015
+/* CARTA PEMERHATIAN PESAKIT   HPD/UKJ/CPP-01(2) ver2015
    A4 portrait, 2 pages. Page 1: patient box, pain scale, body diagram, 7 rows.
    Page 2: continuation table + NAMA / R/N boxes. */
 (function () {
@@ -46,11 +46,11 @@
         <div class="obs-right">${F.bodyMap('assets/body-diagram-obs.png', { mode: 'dot', alt: 'Body diagram (front and back)' })}</div>
       </div>
       ${F.hint('Click on the body diagram to place a marker. Click a marker to remove it.')}
-      ${table('obs1', 7)}`;
+      ${table('cempaka_obs1', 7)}`;
 
     const page2 = `
       <div class="r"><div class="codebox">HPD/UKJ/CPP-01(2) ver2015</div></div>
-      <div style="margin-top:3mm">${table('obs2', 21)}</div>
+      <div style="margin-top:3mm">${table('cempaka_obs2', 21)}</div>
       <div class="obs-foot">
         <div class="obs-fbox"><b class="lg">NAMA:</b>${F.in({ c: 'fw', pt: 'name' })}</div>
         <div class="obs-fbox"><b class="lg">R/N:</b>${F.in({ c: 'fw', pt: 'mrn' })}</div>
@@ -60,9 +60,8 @@
   }
 
   NFHPD.register({
-    id: 'akasia-observation-chart-hpd', folder: 'akasia', order: 17,
-    name: 'OBSERVATION CHART HPD', icon: 'activity',
+    id: 'cempaka-carta-pemerhatian-pesakit', folder: 'cempaka', order: 10,
+    name: 'CARTA PEMERHATIAN PESAKIT', icon: 'activity',
     code: 'HPD/UKJ/CPP-01(2) ver2015', orient: 'portrait', render
   });
-
 })();

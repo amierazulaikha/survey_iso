@@ -149,7 +149,7 @@
   }
 
   NFHPD.register({
-    id: 'cempaka-senarai-semak-wad-medikal', folder: 'cempaka', order: 15,
+    id: 'cempaka-senarai-semak-wad-medikal', folder: 'cempaka', order: 9,
     name: 'SENARAI SEMAK (CHECKLIST) - WAD MEDIKAL (MULTIDISIPLIN)', icon: 'list-checks',
     code: 'HPD/PDP/URPD-06', orient: 'portrait', render
   });

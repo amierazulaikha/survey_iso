@@ -131,7 +131,7 @@
   }
 
   NFHPD.register({
-    id: 'akasia-baseline-monitoring-blood-transfusion', folder: 'akasia', order: 23,
+    id: 'akasia-baseline-monitoring-blood-transfusion', folder: 'akasia', order: 15,
     name: 'BASELINE AND REGULAR MONITORING OF BLOOD TRANSFUSION', icon: 'activity',
     code: 'HPD/URPD/MBT-21', orient: 'portrait', render
   });

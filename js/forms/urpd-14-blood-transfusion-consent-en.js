@@ -49,7 +49,7 @@
   }
 
   NFHPD.register({
-    id: 'akasia-blood-transfusion-consent-en', folder: 'akasia', order: 22,
+    id: 'urpd-blood-transfusion-consent-en', folder: 'urpd', order: 14,
     name: 'CONSENT FORM FOR BLOOD OR BLOOD COMPONENT TRANSFUSION (ENGLISH)', icon: 'droplet',
     code: 'pBTS/TC/2/2016', orient: 'portrait', render
   });

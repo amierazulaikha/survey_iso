@@ -87,7 +87,7 @@
   }
 
   NFHPD.register({
-    id: 'akasia-surat-bertugas-ringan', folder: 'akasia', order: 31,
+    id: 'akasia-surat-bertugas-ringan', folder: 'akasia', order: 21,
     name: 'SURAT BERTUGAS RINGAN', icon: 'file-text',
     code: 'HPD/KP/SBR04/2022', orient: 'portrait', render
   });

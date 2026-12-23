@@ -117,7 +117,7 @@
   }
 
   NFHPD.register({
-    id: 'akasia-skin-assessment', folder: 'akasia', order: 26,
+    id: 'akasia-skin-assessment', folder: 'akasia', order: 16,
     name: 'SKIN ASSESMENT (DONE ONCE EVERY SHIFT)', icon: 'clipboard-check',
     code: 'BKJ -BOR PPK -13', orient: 'portrait', render
   });

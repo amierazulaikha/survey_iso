@@ -110,7 +110,7 @@
   }
 
   NFHPD.register({
-    id: 'akasia-memo-for-outpatient-monitoring', folder: 'akasia', order: 30,
+    id: 'akasia-memo-for-outpatient-monitoring', folder: 'akasia', order: 20,
     name: 'MEMO FOR OUTPATIENT MONITORING', icon: 'file-text',
     code: 'HPD/KP/MOM49/2022', orient: 'portrait', render
   });

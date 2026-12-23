@@ -6,7 +6,7 @@
     return F.page(`
       <div style="font-family:'Times New Roman', Times, serif; color:#000">
         <div class="r" style="margin-bottom:3mm">
-          <span style="display:inline-block; border:1.2pt solid #000; padding:1.5mm 10mm; font-family:Arial, Helvetica, sans-serif; font-size:9.5pt">HPD/ST/KP 002</span>
+          <span style="display:inline-block; border: 10.2pt solid #000; padding:1.5mm 10mm; font-family:Arial, Helvetica, sans-serif; font-size:9.5pt">HPD/ST/KP 002</span>
         </div>
 
         <div class="c" style="font-size:11pt; line-height:1.8; margin-bottom:6mm">
@@ -62,7 +62,7 @@
   }
 
   NFHPD.register({
-    id: 'cempaka-keizinan-ujian-stress-test', folder: 'cempaka', order: 8,
+    id: 'urpd-keizinan-ujian-stress-test', folder: 'urpd', order: 10,
     name: 'KEIZINAN UNTUK UJIAN STRESS TEST', icon: 'file-check',
     code: 'HPD/ST/KP 002', orient: 'portrait', render
   });

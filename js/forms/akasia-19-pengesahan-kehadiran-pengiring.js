@@ -64,7 +64,7 @@
   }
 
   NFHPD.register({
-    id: 'akasia-pengesahan-kehadiran-pengiring', folder: 'akasia', order: 29,
+    id: 'akasia-pengesahan-kehadiran-pengiring', folder: 'akasia', order: 19,
     name: 'PENGESAHAN KEHADIRAN PENGIRING PESAKIT KE KLINIK', icon: 'file-check',
     code: 'HPD/KP/KPP43/2022', orient: 'portrait', render
   });

@@ -221,7 +221,7 @@
   }
 
   NFHPD.register({
-    id: 'akasia-kaunseling-rawatan-rrt', folder: 'akasia', order: 27,
+    id: 'akasia-kaunseling-rawatan-rrt', folder: 'akasia', order: 17,
     name: 'KAUNSELING RAWATAN “RENAL REPLACEMENT THERAPY”', icon: 'message-square',
     code: 'HPD/KP/KRRT48/2022', orient: 'portrait', render
   });

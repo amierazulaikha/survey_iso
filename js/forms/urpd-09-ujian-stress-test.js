@@ -60,7 +60,7 @@
   }
 
   NFHPD.register({
-    id: 'akasia-ujian-stress-test', folder: 'akasia', order: 16,
+    id: 'urpd-ujian-stress-test', folder: 'urpd', order: 9,
     name: 'UJIAN STRESS ( STRESS TEST )', icon: 'activity',
     code: 'HPD /KP/ST -01 ver.1/2015', orient: 'portrait', render
   });

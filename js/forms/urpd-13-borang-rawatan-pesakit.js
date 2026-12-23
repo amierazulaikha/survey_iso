@@ -4,7 +4,7 @@
 
   function render() {
     const td = (content = '', extra = '') =>
-      `<td style="border:0.8pt solid #000; height:4.4mm; padding:0 1mm; font-size:7.5pt; ${extra}">${content}</td>`;
+      `<td style="border: 13.8pt solid #000; height:4.4mm; padding:0 1mm; font-size:7.5pt; ${extra}">${content}</td>`;
     const thGrey = (text, extra = '') =>
       `<td style="border:0.8pt solid #000; height:4.4mm; padding:0 1mm; background:#d9d9d9; text-align:center; font-size:7.5pt; ${extra}">${text}</td>`;
     const cellIn = () => F.in({ c: 'fw', style: 'font-size:7.5pt; height:100%; padding:0' });
@@ -138,9 +138,8 @@
   }
 
   NFHPD.register({
-    id: 'akasia-borang-rawatan-pesakit', folder: 'akasia', order: 25,
+    id: 'urpd-borang-rawatan-pesakit', folder: 'urpd', order: 13,
     name: 'BORANG RAWATAN PESAKIT URPD HOSPITAL PORT DICKSON', icon: 'clipboard-list',
     code: 'HPD/BRP/URPD-43', orient: 'portrait', render
   });
-  
 })();
